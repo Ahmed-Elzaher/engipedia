@@ -19,7 +19,12 @@ A centralized platform where students can easily access courses, notes, and exam
 * **Personal Dashboard:** Shows upcoming exams, tasks, and course updates.
 * **Multi-Source Learning:** Access materials from different professors for each subject safely.
 
-## 📸 App Preview
+## 📐 System Architecture & Design Flow
+Here is a detailed look at the app's structural planning and user experience flow, ensuring a seamless and scalable development process:
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ca2488b7-b412-4f8b-8ed1-c2f0d551ee26" width="100%" alt="System Architecture and UX Flow" />
+</p>
+
 
 ## 📸 App Preview
 
@@ -76,3 +81,6 @@ Engipedia targets CCE students who need an organized space to access lectures an
 2. **Information Architecture:** Structuring the app to handle multiple subjects and professors seamlessly.
 3. **Wireframing & Prototyping:** Visualizing the student learning journey and creating interactive screens.
 4. **Usability Testing:** Gathering feedback to ensure the platform truly supports academic goals.
+
+## 🤝 Credits & Acknowledgments
+* **UI/UX Design:** The beautiful and user-centric design of this platform was created by **[Zeyad Khaled Mohamed](https://www.linkedin.com/in/zeyad-khaled-mohamed)**
