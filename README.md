@@ -83,4 +83,4 @@ Engipedia targets CCE students who need an organized space to access lectures an
 4. **Usability Testing:** Gathering feedback to ensure the platform truly supports academic goals.
 
 ## 🤝 Credits & Acknowledgments
-* **UI/UX Design:** The beautiful and user-centric design of this platform was created by **[Zeyad Khaled Mohamed](https://www.linkedin.com/in/zeyad-khaled-mohamed)**
+* **UI/UX Design:** The beautiful and user-centric design of this platform was created by **[Zeyad Khaled Mohamed](https://www.linkedin.com/in/zeyad-elsharawey-0b6bb7332/)**
