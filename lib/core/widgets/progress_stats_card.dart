@@ -4,11 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../utils/app_styles.dart';
 
 class ProgressStatsCard extends StatelessWidget {
-  final String title;
-  final String value;
-  final String statusText;
-  final IconData? icon;
-  final Color? iconColor;
 
   const ProgressStatsCard({
     super.key,
@@ -19,10 +14,14 @@ class ProgressStatsCard extends StatelessWidget {
     this.iconColor,
     required String subTitle,
   });
+  final String title;
+  final String value;
+  final String statusText;
+  final IconData? icon;
+  final Color? iconColor;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       width: double.infinity,
       height: 107.h,
       decoration: BoxDecoration(
@@ -85,5 +84,4 @@ class ProgressStatsCard extends StatelessWidget {
         ),
       ),
     );
-  }
 }

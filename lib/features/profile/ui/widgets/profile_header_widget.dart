@@ -8,8 +8,7 @@ class ProfileHeaderWidget extends StatelessWidget {
   const ProfileHeaderWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24.r),
@@ -100,10 +99,8 @@ class ProfileHeaderWidget extends StatelessWidget {
         ),
       ),
     );
-  }
 
-  Widget _buildProfileImage() {
-    return Stack(
+  Widget _buildProfileImage() => Stack(
       children: [
         CircleAvatar(
           radius: 30.r,
@@ -125,10 +122,8 @@ class ProfileHeaderWidget extends StatelessWidget {
         ),
       ],
     );
-  }
 
-  Widget _buildInfoItem(IconData icon, String text) {
-    return Row(
+  Widget _buildInfoItem(IconData icon, String text) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(icon, size: 14.sp, color: const Color(0xFF0A0E29)),
@@ -145,10 +140,8 @@ class ProfileHeaderWidget extends StatelessWidget {
         ),
       ],
     );
-  }
 
-  Widget _buildEditButton() {
-    return ScaleClickable(
+  Widget _buildEditButton() => ScaleClickable(
       onTap: () {},
       child: Container(
         height: 44.h,
@@ -163,5 +156,4 @@ class ProfileHeaderWidget extends StatelessWidget {
                 style: AppStyles.pMedium16.copyWith(color: Colors.white))),
       ),
     );
-  }
 }

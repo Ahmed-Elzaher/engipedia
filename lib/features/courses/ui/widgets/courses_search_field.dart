@@ -8,8 +8,7 @@ class CoursesSearchField extends StatelessWidget {
   const CoursesSearchField({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ScaleClickable(
+  Widget build(BuildContext context) => ScaleClickable(
       onTap: () {}, // افتح الكيبورد أو صفحة البحث
       child: Container(
         height: 34.h,
@@ -74,5 +73,4 @@ class CoursesSearchField extends StatelessWidget {
         ),
       ),
     );
-  }
 }

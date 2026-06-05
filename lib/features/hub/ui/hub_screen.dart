@@ -13,8 +13,7 @@ class HubScreen extends StatelessWidget {
   const HubScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       extendBody: true,
       backgroundColor: const Color(0xFFE5E9FF),
       body: SafeArea(
@@ -82,10 +81,8 @@ class HubScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 
-  Widget _buildFilterButtons() {
-    return Row(
+  Widget _buildFilterButtons() => Row(
       children: [
         _buildFilterButton(
           title: "All",
@@ -98,11 +95,9 @@ class HubScreen extends StatelessWidget {
         ),
       ],
     );
-  }
 
   Widget _buildFilterButton(
-      {required String title, required List<Color> gradientColors}) {
-    return Expanded(
+      {required String title, required List<Color> gradientColors}) => Expanded(
       child: ScaleClickable(
         onTap: () {},
         child: Container(
@@ -137,10 +132,8 @@ class HubScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 
-  Widget _buildShareUpdateCard() {
-    return Container(
+  Widget _buildShareUpdateCard() => Container(
       width: double.infinity,
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
@@ -254,10 +247,8 @@ class HubScreen extends StatelessWidget {
         ],
       ),
     );
-  }
 
-  Widget _buildShareAction(IconData icon, String label) {
-    return ScaleClickable(
+  Widget _buildShareAction(IconData icon, String label) => ScaleClickable(
       onTap: () {},
       child: Row(
         children: [
@@ -275,5 +266,4 @@ class HubScreen extends StatelessWidget {
         ],
       ),
     );
-  }
 }

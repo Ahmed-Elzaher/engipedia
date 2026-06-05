@@ -18,8 +18,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int currentPage = 0;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       body: PageView(
         controller: _pageController,
         onPageChanged: (index) {
@@ -58,7 +57,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       ),
     );
-  }
 
   Widget _buildOnboardingItem({
     required String image,
@@ -68,8 +66,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     required double titleWidth,
     required double titleHeight,
     required double titleLeft,
-  }) {
-    return Stack(
+  }) => Stack(
       children: [
         // 1. الخلفية (الصور)
         Image.asset(
@@ -178,10 +175,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       ],
     );
-  }
 
-  Widget _buildDot({required int dotIndex}) {
-    return Container(
+  Widget _buildDot({required int dotIndex}) => Container(
       margin: EdgeInsets.only(right: dotIndex == 2 ? 0 : 3.w),
       width: 10.w,
       height: 10.w,
@@ -192,5 +187,4 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             : const Color(0xFFD9D9D9),
       ),
     );
-  }
 }

@@ -7,16 +7,16 @@ class CourseCurriculumCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Map<String, String>> lessons = [
-      {"title": "Lec 1: Introduction to Databases", "time": "35 Min"},
-      {"title": "Lec 2: Database Models Overview", "time": "42 Min"},
-      {"title": "Lec 3: ER Diagrams and Design", "time": "34 Min"},
-      {"title": "Lec 4: Relational Model Basics", "time": "50 Min"},
-      {"title": "Lec 5: SQL Basics", "time": "48 Min"},
-      {"title": "Lec 6: Advanced SQL Queries", "time": "56 Min"},
-      {"title": "Lec 7: Database Normalization", "time": "52 Min"},
-      {"title": "Lec 8: Indexing and Optimization", "time": "56 Min"},
-      {"title": "Lec 9: Transactions & Concurrency", "time": "44 Min"},
-      {"title": "Lec 10: Database Security & Backup", "time": "35 Min"},
+      {'title': 'Lec 1: Introduction to Databases', 'time': '35 Min'},
+      {'title': 'Lec 2: Database Models Overview', 'time': '42 Min'},
+      {'title': 'Lec 3: ER Diagrams and Design', 'time': '34 Min'},
+      {'title': 'Lec 4: Relational Model Basics', 'time': '50 Min'},
+      {'title': 'Lec 5: SQL Basics', 'time': '48 Min'},
+      {'title': 'Lec 6: Advanced SQL Queries', 'time': '56 Min'},
+      {'title': 'Lec 7: Database Normalization', 'time': '52 Min'},
+      {'title': 'Lec 8: Indexing and Optimization', 'time': '56 Min'},
+      {'title': 'Lec 9: Transactions & Concurrency', 'time': '44 Min'},
+      {'title': 'Lec 10: Database Security & Backup', 'time': '35 Min'},
     ];
 
     return Container(
@@ -46,8 +46,7 @@ class CourseCurriculumCard extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             itemCount: lessons.length,
             separatorBuilder: (_, __) => SizedBox(height: 20.h),
-            itemBuilder: (context, index) {
-              return Column(
+            itemBuilder: (context, index) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(lessons[index]["title"]!,
@@ -63,16 +62,14 @@ class CourseCurriculumCard extends StatelessWidget {
                           fontSize: 12.sp,
                           color: const Color(0xFF0A0E29).withOpacity(0.7))),
                 ],
-              );
-            },
+              ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSearchBar() {
-    return Container(
+  Widget _buildSearchBar() => Container(
       height: 34.h,
       padding: EdgeInsets.symmetric(horizontal: 20.w),
       decoration: BoxDecoration(
@@ -92,5 +89,4 @@ class CourseCurriculumCard extends StatelessWidget {
         ],
       ),
     );
-  }
 }

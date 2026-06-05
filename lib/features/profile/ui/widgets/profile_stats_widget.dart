@@ -7,8 +7,7 @@ class ProfileStatsWidget extends StatelessWidget {
   const ProfileStatsWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
+  Widget build(BuildContext context) => Column(
       children: [
         _buildStatCard("45", "Total Posts", Icons.edit_document),
         SizedBox(height: 16.h),
@@ -18,11 +17,9 @@ class ProfileStatsWidget extends StatelessWidget {
             suffix: "pts"),
       ],
     );
-  }
 
   Widget _buildStatCard(String value, String label, IconData icon,
-      {String? suffix}) {
-    return Container(
+      {String? suffix}) => Container(
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24.r),
@@ -102,5 +99,4 @@ class ProfileStatsWidget extends StatelessWidget {
         ),
       ),
     );
-  }
 }

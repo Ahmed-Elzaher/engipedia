@@ -2,17 +2,16 @@ import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class DioFactory {
-  /// Constructor خاص عشان نمنع عمل instance يدوي من بره
   DioFactory._();
 
-  static Dio? dio;
+  static Dio? _dio;
 
   static Dio getDio() {
-    Duration timeout = const Duration(seconds: 30);
+    const Duration timeout = Duration(seconds: 30);
 
-    if (dio == null) {
-      dio = Dio();
-      dio!
+    if (_dio == null) {
+      _dio = Dio();
+      _dio!
         ..options.connectTimeout = timeout
         ..options.receiveTimeout = timeout
         ..options.headers = {
@@ -20,13 +19,13 @@ class DioFactory {
           'Content-Type': 'application/json',
         };
 
-      addDioInterceptor();
+      _addDioInterceptor();
     }
-    return dio!;
+    return _dio!;
   }
 
-  static void addDioInterceptor() {
-    dio?.interceptors.add(
+  static void _addDioInterceptor() {
+    _dio?.interceptors.add(
       PrettyDioLogger(
         requestBody: true,
         requestHeader: true,

@@ -7,8 +7,7 @@ class YouMightKnowWidget extends StatelessWidget {
   const YouMightKnowWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
@@ -41,10 +40,8 @@ class YouMightKnowWidget extends StatelessWidget {
         ],
       ),
     );
-  }
 
-  Widget _buildPersonRow(String name, String major, String image) {
-    return Row(
+  Widget _buildPersonRow(String name, String major, String image) => Row(
       children: [
         CircleAvatar(
           radius: 20.r,
@@ -83,5 +80,4 @@ class YouMightKnowWidget extends StatelessWidget {
         ),
       ],
     );
-  }
 }

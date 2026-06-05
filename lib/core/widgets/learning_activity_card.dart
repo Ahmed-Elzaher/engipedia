@@ -18,7 +18,7 @@ class LearningActivityCard extends StatelessWidget {
       116 / 116,
       24 / 116
     ];
-    final List<String> days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    final List<String> days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
     return Container(
       width: double.infinity, // 💡 خليناها تأخذ عرض الشاشة بالكامل مع البادينج
@@ -65,7 +65,7 @@ class LearningActivityCard extends StatelessWidget {
                     padding:
                         EdgeInsets.only(bottom: 24.h), // 💡 قللنا المسافة شوية
                     child: Text(
-                      "Learning Activity",
+                      'Learning Activity',
                       style: AppStyles.h4Bold20.copyWith(
                         fontSize: 20.sp,
                         fontWeight: FontWeight.w700,
@@ -77,8 +77,7 @@ class LearningActivityCard extends StatelessWidget {
                   // 2. منطقة الشارت
                   SizedBox(
                     height: 120.h, // 💡 ارتفاع ثابت ومعقول لمنطقة الشارت
-                    child: LayoutBuilder(builder: (context, constraints) {
-                      return Column(
+                    child: LayoutBuilder(builder: (context, constraints) => Column(
                         children: [
                           // منطقة الأعمدة والخطوط
                           Expanded(
@@ -148,8 +147,7 @@ class LearningActivityCard extends StatelessWidget {
                             }).toList(),
                           ),
                         ],
-                      );
-                    }),
+                      )),
                   ),
 
                   // 3. الفوتر: Time Spent
@@ -180,7 +178,7 @@ class LearningActivityCard extends StatelessWidget {
                             ),
                             SizedBox(width: 12.w),
                             Text(
-                              "Time Spent",
+                              'Time Spent',
                               style: AppStyles.pMedium16.copyWith(
                                 color: const Color(0xFF0A0E29),
                                 fontWeight: FontWeight.w600,
@@ -190,7 +188,7 @@ class LearningActivityCard extends StatelessWidget {
                           ],
                         ),
                         Text(
-                          "14.5h",
+                          '14.5h',
                           style: AppStyles.pMedium16.copyWith(
                             color: const Color(0xFF0A0E29),
                             fontWeight: FontWeight.w700,
@@ -213,8 +211,7 @@ class LearningActivityCard extends StatelessWidget {
   Widget _buildBar(
       {required double heightRatio,
       required double width,
-      required double maxHeight}) {
-    return Container(
+      required double maxHeight}) => Container(
       width: width,
       height: maxHeight * heightRatio, // 💡 بيأخذ نسبته من المساحة المتاحة
       decoration: BoxDecoration(
@@ -226,5 +223,4 @@ class LearningActivityCard extends StatelessWidget {
         ),
       ),
     );
-  }
 }

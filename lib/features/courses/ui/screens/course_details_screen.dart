@@ -10,9 +10,9 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_styles.dart';
 
 class CourseDetailsScreen extends StatefulWidget {
-  final String courseTitle;
 
   const CourseDetailsScreen({super.key, required this.courseTitle});
+  final String courseTitle;
 
   @override
   State<CourseDetailsScreen> createState() => _CourseDetailsScreenState();
@@ -48,7 +48,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
         ),
       );
     } catch (e) {
-      debugPrint("Video Init Error: $e");
+      debugPrint('Video Init Error: $e');
     }
 
     if (mounted) setState(() {});
@@ -62,8 +62,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       extendBody: true,
       backgroundColor: const Color(0xFFD6DAF5),
       bottomNavigationBar: CustomBottomNav(
@@ -126,10 +125,8 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
         ),
       ),
     );
-  }
 
-  Widget _buildVideoPlayerCard() {
-    return Container(
+  Widget _buildVideoPlayerCard() => Container(
       width: double.infinity,
       height: 210.h,
       decoration: BoxDecoration(
@@ -149,10 +146,8 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
                 child: CircularProgressIndicator(color: Colors.white)),
       ),
     );
-  }
 
-  Widget _buildActionButtons() {
-    return Row(
+  Widget _buildActionButtons() => Row(
       mainAxisAlignment: MainAxisAlignment.center, // لضمان التوسط
       children: [
         _buildCustomButton(text: "Download Lecture", onTap: () {}),
@@ -160,13 +155,11 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
         _buildCustomButton(text: "Download Section", onTap: () {}),
       ],
     );
-  }
 
   Widget _buildCustomButton(
       {required String text,
-      bool isFullWidth = false,
-      required VoidCallback onTap}) {
-    Widget buttonContent = Container(
+      required VoidCallback onTap, bool isFullWidth = false}) {
+    final Widget buttonContent = Container(
       height: 34.h,
       alignment: Alignment.center,
       decoration: BoxDecoration(
@@ -198,23 +191,23 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
       ),
     );
 
-    Widget finalButton = ScaleClickable(onTap: onTap, child: buttonContent);
+    final Widget finalButton = ScaleClickable(onTap: onTap, child: buttonContent);
 
     return isFullWidth ? finalButton : Expanded(child: finalButton);
   }
 
   Widget _buildCourseCurriculum() {
     final List<Map<String, String>> lessons = [
-      {"title": "Lec 1: Introduction to Databases", "time": "35 Min"},
-      {"title": "Lec 2: Database Models Overview", "time": "42 Min"},
-      {"title": "Lec 3: ER Diagrams and Design", "time": "34 Min"},
-      {"title": "Lec 4: Relational Model Basics", "time": "50 Min"},
-      {"title": "Lec 5: SQL Basics", "time": "48 Min"},
-      {"title": "Lec 6: Advanced SQL Queries", "time": "56 Min"},
-      {"title": "Lec 7: Database Normalization", "time": "52 Min"},
-      {"title": "Lec 8: Indexing and Optimization", "time": "56 Min"},
-      {"title": "Lec 9: Transactions & Concurrency", "time": "44 Min"},
-      {"title": "Lec 10: Database Security & Backup", "time": "35 Min"},
+      {'title': 'Lec 1: Introduction to Databases', 'time': '35 Min'},
+      {'title': 'Lec 2: Database Models Overview', 'time': '42 Min'},
+      {'title': 'Lec 3: ER Diagrams and Design', 'time': '34 Min'},
+      {'title': 'Lec 4: Relational Model Basics', 'time': '50 Min'},
+      {'title': 'Lec 5: SQL Basics', 'time': '48 Min'},
+      {'title': 'Lec 6: Advanced SQL Queries', 'time': '56 Min'},
+      {'title': 'Lec 7: Database Normalization', 'time': '52 Min'},
+      {'title': 'Lec 8: Indexing and Optimization', 'time': '56 Min'},
+      {'title': 'Lec 9: Transactions & Concurrency', 'time': '44 Min'},
+      {'title': 'Lec 10: Database Security & Backup', 'time': '35 Min'},
     ];
 
     return Container(
@@ -250,7 +243,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("Search",
+                Text('Search',
                     style: TextStyle(
                         color: const Color(0xFFEAEDFA),
                         fontSize: 16.sp,
@@ -266,8 +259,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
             physics: const NeverScrollableScrollPhysics(),
             itemCount: lessons.length,
             separatorBuilder: (context, index) => SizedBox(height: 20.h),
-            itemBuilder: (context, index) {
-              return Column(
+            itemBuilder: (context, index) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -289,8 +281,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
                         color: const Color(0xFF0A0E29).withOpacity(0.7)),
                   ),
                 ],
-              );
-            },
+              ),
           ),
         ],
       ),

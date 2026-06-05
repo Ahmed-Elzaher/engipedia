@@ -11,11 +11,11 @@ class SignInLoading extends SignInState {
 }
 
 class SignInSuccess<T> extends SignInState {
-  final T data;
   const SignInSuccess(this.data);
+  final T data;
 }
 
 class SignInError extends SignInState {
-  final String error;
   const SignInError({required this.error});
+  final String error;
 }

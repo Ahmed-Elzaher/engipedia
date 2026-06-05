@@ -4,12 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/app_styles.dart';
 import '../../../../core/widgets/scale_clickable.dart';
 
-class CourseVerticalCard extends StatelessWidget {
-  final String title;
-  final String doctor;
-  final String level;
-  final String lectures;
-  final VoidCallback onTap; // 💡 ضفنا المتغير ده عشان يستقبل الأكشن من بره
+class CourseVerticalCard extends StatelessWidget { // 💡 ضفنا المتغير ده عشان يستقبل الأكشن من بره
 
   const CourseVerticalCard({
     super.key,
@@ -19,10 +14,14 @@ class CourseVerticalCard extends StatelessWidget {
     required this.lectures,
     required this.onTap, // 💡 وطلبناه هنا في الكونسراكتور
   });
+  final String title;
+  final String doctor;
+  final String level;
+  final String lectures;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return ScaleClickable(
+  Widget build(BuildContext context) => ScaleClickable(
       onTap: onTap, // 💡 ربطنا الضغطة بالأكشن اللي هتبعته من صفحة الكورسات
       child: Container(
         height: 211.h,
@@ -115,5 +114,4 @@ class CourseVerticalCard extends StatelessWidget {
         ),
       ),
     );
-  }
 }

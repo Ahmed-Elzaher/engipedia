@@ -3,18 +3,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/app_colors.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
-  final int currentIndex;
-  final ValueChanged<int> onTap;
 
   const CustomBottomNavBar({
     super.key,
     required this.currentIndex,
     required this.onTap,
   });
+  final int currentIndex;
+  final ValueChanged<int> onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       height: 88.h,
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -40,7 +39,6 @@ class CustomBottomNavBar extends StatelessWidget {
         ),
       ),
     );
-  }
 
   Widget _buildNavItem(
       {required IconData icon,
@@ -51,7 +49,7 @@ class CustomBottomNavBar extends StatelessWidget {
       onTap: () => onTap(index),
       behavior: HitTestBehavior.translucent,
       child: SizedBox(
-        width: (MediaQuery.of(context).size.width / 5),
+        width: MediaQuery.of(context).size.width / 5,
         height: double.infinity,
         child: Stack(
           alignment: Alignment.center,

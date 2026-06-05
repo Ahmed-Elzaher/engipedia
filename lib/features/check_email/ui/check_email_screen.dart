@@ -90,10 +90,10 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
 
                   _buildEmailIcon(),
                   SizedBox(height: 16.h),
-                  Text("Check Your Email", style: AppStyles.h3Bold25),
+                  Text('Check Your Email', style: AppStyles.h3Bold25),
                   SizedBox(height: 16.h),
                   Text(
-                    "We sent an 4 Digit code to your email",
+                    'We sent an 4 Digit code to your email',
                     textAlign: TextAlign.center,
                     style: AppStyles.pMedium16.copyWith(
                       color: AppColors.primary800,
@@ -120,7 +120,7 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
 
                   SizedBox(height: 60.h),
                   AppTextButton(
-                    buttonText: "Verify",
+                    buttonText: 'Verify',
                     onPressed: () {
                       if (formKey.currentState!.validate()) {
                         // Logic هنا
@@ -141,8 +141,7 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
     );
   }
 
-  Widget _buildBackButton(BuildContext context) {
-    return Align(
+  Widget _buildBackButton(BuildContext context) => Align(
       alignment: Alignment.centerLeft,
       child: GestureDetector(
         onTap: () => Navigator.pop(context),
@@ -153,10 +152,8 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
         ),
       ),
     );
-  }
 
-  Widget _buildEmailIcon() {
-    return Container(
+  Widget _buildEmailIcon() => Container(
       width: 48.w,
       height: 48.w,
       decoration: BoxDecoration(
@@ -181,10 +178,8 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
         child: Icon(Icons.mail_outline, size: 24.w, color: AppColors.black),
       ),
     );
-  }
 
-  Widget _buildResendText() {
-    return RichText(
+  Widget _buildResendText() => RichText(
       textAlign: TextAlign.center,
       text: TextSpan(
         text: "Don’t receive the email ? ",
@@ -204,5 +199,4 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
         ],
       ),
     );
-  }
 }

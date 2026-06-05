@@ -14,8 +14,7 @@ class ProgressScreen extends StatelessWidget {
   const ProgressScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       extendBody: true, // 💡 التعديل هنا: يمتد تحت شريط التنقل
       backgroundColor:
           AppColors.primary100, // 💡 التعديل هنا: استخدام لونك المفضل للخلفية
@@ -150,10 +149,8 @@ class ProgressScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 
-  Widget _buildResumeCard() {
-    return ScaleClickable(
+  Widget _buildResumeCard() => ScaleClickable(
       onTap: () {}, // الأنميشن الآن يشمل الكارت بالكامل
       child: Container(
         width: 348.w,
@@ -325,5 +322,4 @@ class ProgressScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 }

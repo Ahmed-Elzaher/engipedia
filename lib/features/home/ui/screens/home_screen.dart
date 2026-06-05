@@ -11,21 +11,17 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       color: AppColors.primary100,
       child: SafeArea(
         bottom: false,
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
           slivers: [
-            // 1. الهيدر الموحد والثابت (Pinned)
             SliverPersistentHeader(
               pinned: true,
-              delegate: CommonAppHeader(), // 💡 السطر ده وفر علينا كود كتير
+              delegate: CommonAppHeader(),
             ),
-
-            // 2. قسم الترحيب وكارت التقدم
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -50,8 +46,6 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-
-            // 3. قائمة الكورسات العرضية
             SliverToBoxAdapter(
               child: SizedBox(
                 height: 370.h,
@@ -63,8 +57,6 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             ),
-
-            // 4. الأقسام التعريفية والمميزات
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -74,7 +66,6 @@ class HomeScreen extends StatelessWidget {
                     _buildAboutSection(),
                     SizedBox(height: 40.h),
                     _buildFeaturesSection(),
-                    // 💡 مسافة الأمان عشان الـ Nav Bar العائم
                     SizedBox(height: 140.h),
                   ],
                 ),
@@ -84,16 +75,10 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 
-  // --- Helper Widgets (ماتغيرتش عشان نحافظ على التصميم) ---
+  Widget _buildSectionTitle(String title) => Text(title, style: AppStyles.h4Bold20);
 
-  Widget _buildSectionTitle(String title) {
-    return Text(title, style: AppStyles.h4Bold20);
-  }
-
-  Widget _buildAboutSection() {
-    return Column(
+  Widget _buildAboutSection() => Column(
       children: [
         Text("About Engipedia", style: AppStyles.h3Bold25),
         SizedBox(height: 8.h),
@@ -120,10 +105,8 @@ class HomeScreen extends StatelessWidget {
         ),
       ],
     );
-  }
 
-  Widget _buildFeaturesSection() {
-    return Column(
+  Widget _buildFeaturesSection() => Column(
       children: [
         Text("Key Features", style: AppStyles.h3Bold25),
         SizedBox(height: 8.h),
@@ -171,5 +154,4 @@ class HomeScreen extends StatelessWidget {
         ),
       ],
     );
-  }
 }

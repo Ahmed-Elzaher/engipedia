@@ -26,15 +26,14 @@ class _MainScreenState extends State<MainScreen> {
     Container(
         color: const Color(0xFFE5E9FF),
         child: const Center(
-            child: Text("AI Screen", style: TextStyle(fontSize: 24)))),
+            child: Text('AI Screen', style: TextStyle(fontSize: 24)))),
 
     const HubScreen(), // الاندكس 3 -> هيفتح Hub
     const ProgressScreen(), // الاندكس 4 -> هيفتح Progress
   ];
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       extendBody: true, // 💡 بتخلي المحتوى ينزل ورا البار في كل التطبيق
       backgroundColor: const Color(0xFFE5E9FF), // نفس لون خلفية الـ Home
       body: IndexedStack(
@@ -50,5 +49,4 @@ class _MainScreenState extends State<MainScreen> {
         },
       ),
     );
-  }
 }

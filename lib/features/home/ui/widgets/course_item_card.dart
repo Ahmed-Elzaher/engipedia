@@ -115,7 +115,7 @@ class _CourseItemCardState extends State<CourseItemCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Embedded Systems",
+                              'Embedded Systems',
                               style: AppStyles.pMedium16.copyWith(
                                 color: const Color(0xFF0A0E29),
                                 fontWeight: FontWeight.w600,
@@ -128,7 +128,7 @@ class _CourseItemCardState extends State<CourseItemCard> {
                                 height: 12
                                     .h), // 💡 مسافة الفيجما بين العنوان والوصف
                             Text(
-                              "Hardware & software control systems",
+                              'Hardware & software control systems',
                               style: AppStyles.pMedium16.copyWith(
                                 color: const Color(0xFF0A0E29),
                                 fontWeight: FontWeight.w400,
@@ -160,7 +160,7 @@ class _CourseItemCardState extends State<CourseItemCard> {
                             SizedBox(width: 8.w),
                             Expanded(
                               child: Text(
-                                "Dr. Mohamed Moawad",
+                                'Dr. Mohamed Moawad',
                                 style: AppStyles.pMedium16.copyWith(
                                   color: const Color(0xFF0A0E29),
                                   fontWeight: FontWeight.w500,
@@ -206,7 +206,7 @@ class _CourseItemCardState extends State<CourseItemCard> {
                             onTap: () {},
                             child: Center(
                               child: Text(
-                                "continue",
+                                'continue',
                                 style: AppStyles.pMedium16.copyWith(
                                   color: const Color(0xFFEAEDFA),
                                   fontSize: 14.sp,

@@ -10,10 +10,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  google_sign_in: ^6.2.1
+  firebase_core: ^2.27.0 # أضف هذا السطر
   
   # Networking & API (إصدارات مثبتة لضمان التوافق)
   dio: ^5.4.3
-  retrofit: 4.1.0 
+  retrofit: 4.1.0
   json_annotation: ^4.9.0
 
   # UI & Fonts
@@ -28,6 +30,7 @@ dependencies:
   pretty_dio_logger: ^1.4.0
   video_player: ^2.11.1
   chewie: ^1.13.1
+  flutter_facebook_auth: ^7.1.6
 
 dev_dependencies:
   flutter_test:

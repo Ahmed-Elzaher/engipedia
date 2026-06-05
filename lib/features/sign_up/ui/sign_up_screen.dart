@@ -41,8 +41,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       backgroundColor: AppColors.primary100,
       body: SafeArea(
         child: SingleChildScrollView(
@@ -199,8 +198,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     },
                     validator: (value) {
                       if (value!.isEmpty) return 'Confirm your password';
-                      if (value != passwordController.text)
+                      if (value != passwordController.text) {
                         return 'Passwords do not match';
+                      }
                       return null;
                     },
                   ),
@@ -268,7 +268,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
         ),
       ),
     );
-  }
 
   // --- Helpers ---
 
@@ -280,8 +279,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     VoidCallback? onToggleVisibility,
     String? Function(String?)? validator,
     TextInputType? keyboardType,
-  }) {
-    return SizedBox(
+  }) => SizedBox(
       width: 345.w,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -332,10 +330,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
         ],
       ),
     );
-  }
 
-  Widget _buildPasswordCriteriaBlock() {
-    return Column(
+  Widget _buildPasswordCriteriaBlock() => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildCriteriaItem("Use 8 or more characters"),
@@ -345,10 +341,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
         _buildCriteriaItem("One lowercase character"),
       ],
     );
-  }
 
-  Widget _buildCriteriaItem(String text) {
-    return Padding(
+  Widget _buildCriteriaItem(String text) => Padding(
       padding: EdgeInsets.only(bottom: 8.h),
       child: Row(
         children: [
@@ -369,5 +363,4 @@ class _SignUpScreenState extends State<SignUpScreen> {
         ],
       ),
     );
-  }
 }

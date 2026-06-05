@@ -23,8 +23,7 @@ class _StartScreenState extends State<StartScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       body: Stack(
         children: [
           // 1. صورة الخلفية
@@ -44,5 +43,4 @@ class _StartScreenState extends State<StartScreen> {
         ],
       ),
     );
-  }
 }

@@ -4,14 +4,14 @@ import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_styles.dart';
 
 class CustomBottomNav extends StatelessWidget {
-  final int currentIndex;
-  final Function(int) onTabSelected;
 
   const CustomBottomNav({
     super.key,
     required this.currentIndex,
     required this.onTabSelected,
   });
+  final int currentIndex;
+  final Function(int) onTabSelected;
 
   final List<Map<String, dynamic>> _tabs = const [
     {'icon': Icons.home_rounded, 'label': 'Home'}, // 0
@@ -22,8 +22,7 @@ class CustomBottomNav extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       height: 95.h,
       margin: EdgeInsets.symmetric(
         horizontal: 20.w,
@@ -166,5 +165,4 @@ class CustomBottomNav extends StatelessWidget {
         },
       ),
     );
-  }
 }

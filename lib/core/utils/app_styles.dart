@@ -3,11 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'app_colors.dart';
 
 abstract class AppStyles {
-  // القاعدة العامة: Montserrat هو الخط الأساسي، واللون الافتراضي هو الـ Dark Blue (primary900)
-
-  static final TextStyle _baseMontserrat = TextStyle(
+  static const TextStyle _baseMontserrat = TextStyle(
     fontFamily: 'Montserrat',
-    color: AppColors.primary900, // اللون الافتراضي للنصوص
+    color: AppColors.primary900,
   );
 
   static TextStyle h1Bold39 = _baseMontserrat.copyWith(
@@ -53,11 +51,10 @@ abstract class AppStyles {
     fontWeight: FontWeight.w400,
   );
 
-  // ستايلات مخصصة (Montserrat)
   static TextStyle titleBoldMontserrat = _baseMontserrat.copyWith(
     fontSize: 28.sp,
     fontWeight: FontWeight.bold,
-    height: 1.2, // أمان أكتر من 1.0 عشان الحروف متتقصش
+    height: 1.2,
   );
 
   static TextStyle captionRegularMontserrat = _baseMontserrat.copyWith(
@@ -71,8 +68,9 @@ abstract class AppStyles {
     fontWeight: FontWeight.w500,
     height: 1.5,
     letterSpacing: 0.5,
-    color: AppColors.white, // ده الوحيد اللي ثبتناه أبيض عشان الزراير
+    color: AppColors.white,
   );
+
   static TextStyle font13MediumItalicCaption = _baseMontserrat.copyWith(
     fontSize: 13.sp,
     fontWeight: FontWeight.w500,

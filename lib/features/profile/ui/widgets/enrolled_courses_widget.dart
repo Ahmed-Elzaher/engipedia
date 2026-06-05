@@ -6,8 +6,7 @@ class EnrolledCoursesWidget extends StatelessWidget {
   const EnrolledCoursesWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
@@ -42,11 +41,9 @@ class EnrolledCoursesWidget extends StatelessWidget {
         ],
       ),
     );
-  }
 
   // دالة مساعدة عشان متكررش الكود لكل كورس
-  Widget _buildCourseProgress(String name, double progress) {
-    return Column(
+  Widget _buildCourseProgress(String name, double progress) => Column(
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -71,5 +68,4 @@ class EnrolledCoursesWidget extends StatelessWidget {
         ),
       ],
     );
-  }
 }

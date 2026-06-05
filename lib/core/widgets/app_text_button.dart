@@ -3,10 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../utils/app_styles.dart';
 
 class AppTextButton extends StatefulWidget {
-  final String buttonText;
-  final VoidCallback onPressed;
-  final double? width;
-  final double? height;
 
   const AppTextButton({
     super.key,
@@ -15,6 +11,10 @@ class AppTextButton extends StatefulWidget {
     this.width,
     this.height,
   });
+  final String buttonText;
+  final VoidCallback onPressed;
+  final double? width;
+  final double? height;
 
   @override
   State<AppTextButton> createState() => _AppTextButtonState();
@@ -24,8 +24,7 @@ class _AppTextButtonState extends State<AppTextButton> {
   bool _isPressed = false;
 
   @override
-  Widget build(BuildContext context) {
-    return Listener(
+  Widget build(BuildContext context) => Listener(
       onPointerDown: (_) => setState(() => _isPressed = true),
       onPointerUp: (_) => setState(() => _isPressed = false),
       onPointerCancel: (_) => setState(() => _isPressed = false),
@@ -75,5 +74,4 @@ class _AppTextButtonState extends State<AppTextButton> {
         ),
       ),
     );
-  }
 }

@@ -6,8 +6,7 @@ class CourseActionButtons extends StatelessWidget {
   const CourseActionButtons({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
+  Widget build(BuildContext context) => Column(
       children: [
         Row(
           children: [
@@ -20,11 +19,10 @@ class CourseActionButtons extends StatelessWidget {
         _buildButton("Test Yourself", isFullWidth: true, onTap: () {}),
       ],
     );
-  }
 
   Widget _buildButton(String text,
-      {int flex = 1, bool isFullWidth = false, required VoidCallback onTap}) {
-    Widget button = Container(
+      {required VoidCallback onTap, int flex = 1, bool isFullWidth = false}) {
+    final Widget button = Container(
       height: 34.h,
       width: isFullWidth ? double.infinity : null,
       decoration: BoxDecoration(

@@ -4,10 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/app_styles.dart';
 
 class InfoGlassCard extends StatefulWidget {
-  final String title;
-  final String description;
-  final IconData icon;
-  final double radius;
 
   const InfoGlassCard({
     super.key,
@@ -16,6 +12,10 @@ class InfoGlassCard extends StatefulWidget {
     required this.icon,
     this.radius = 24.0,
   });
+  final String title;
+  final String description;
+  final IconData icon;
+  final double radius;
 
   @override
   State<InfoGlassCard> createState() => _InfoGlassCardState();
@@ -25,8 +25,7 @@ class _InfoGlassCardState extends State<InfoGlassCard> {
   bool _isPressed = false;
 
   @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
+  Widget build(BuildContext context) => GestureDetector(
       onTapDown: (_) => setState(() => _isPressed = true),
       onTapUp: (_) => setState(() => _isPressed = false),
       onTapCancel: () => setState(() => _isPressed = false),
@@ -108,5 +107,4 @@ class _InfoGlassCardState extends State<InfoGlassCard> {
         ),
       ),
     );
-  }
 }

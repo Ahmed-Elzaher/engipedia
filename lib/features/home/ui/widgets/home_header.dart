@@ -10,12 +10,10 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
     BuildContext context,
     double shrinkOffset,
     bool overlapsContent,
-  ) {
-    return Container(
+  ) => Container(
       color: AppColors.primary100,
       child: const HomeHeaderContent(),
     );
-  }
 
   @override
   // كبرنا الارتفاع هنا عشان يدي براح للنصوص وميحصلش Overflow
@@ -25,9 +23,7 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
   double get minExtent => 115.h;
 
   @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) {
-    return false;
-  }
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => false;
 }
 
 // 2. محتوى الهيدر نفسه (الـ UI)
@@ -35,8 +31,7 @@ class HomeHeaderContent extends StatelessWidget {
   const HomeHeaderContent({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
+  Widget build(BuildContext context) => Padding(
       // قللنا الـ vertical padding شوية عشان الكلام ياخد راحته
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
       child: Row(
@@ -125,5 +120,4 @@ class HomeHeaderContent extends StatelessWidget {
         ],
       ),
     );
-  }
 }

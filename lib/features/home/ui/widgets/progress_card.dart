@@ -16,8 +16,7 @@ class _ProgressCardState extends State<ProgressCard> {
   bool _isPressed = false;
 
   @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
+  Widget build(BuildContext context) => GestureDetector(
       // لما يلمس الكارت
       onTapDown: (_) => setState(() => _isPressed = true),
       // لما يشيل صباعه
@@ -141,5 +140,4 @@ class _ProgressCardState extends State<ProgressCard> {
         ),
       ),
     );
-  }
 }

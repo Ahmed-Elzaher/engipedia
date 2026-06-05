@@ -3,17 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class GlassCard extends StatelessWidget {
+
+  const GlassCard(
+      {super.key, required this.child, this.height, this.width, this.padding});
   final Widget child;
   final double? height;
   final double? width;
   final EdgeInsetsGeometry? padding;
 
-  const GlassCard(
-      {super.key, required this.child, this.height, this.width, this.padding});
-
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
@@ -51,5 +50,4 @@ class GlassCard extends StatelessWidget {
         ),
       ),
     );
-  }
 }

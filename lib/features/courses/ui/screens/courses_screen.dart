@@ -12,8 +12,7 @@ class CoursesScreen extends StatelessWidget {
   const CoursesScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       extendBody: true,
       backgroundColor: AppColors.primary100,
       body: SafeArea(
@@ -106,11 +105,9 @@ class CoursesScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 
   // قسم النصوص التوضيحية
-  Widget _buildTitleSection() {
-    return Column(
+  Widget _buildTitleSection() => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
@@ -137,11 +134,9 @@ class CoursesScreen extends StatelessWidget {
         ),
       ],
     );
-  }
 
   // شبكة اختيار المستويات (Grid)
-  Widget _buildLevelGrid() {
-    return Column(
+  Widget _buildLevelGrid() => Column(
       children: [
         Row(
           children: [
@@ -162,11 +157,9 @@ class CoursesScreen extends StatelessWidget {
         _LevelButton(label: "level 400", width: double.infinity, onTap: () {}),
       ],
     );
-  }
 
   // الكارت الكبير (Featured Course)
-  Widget _buildFeaturedCard(BuildContext context) {
-    return Container(
+  Widget _buildFeaturedCard(BuildContext context) => Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
@@ -214,10 +207,8 @@ class CoursesScreen extends StatelessWidget {
         ],
       ),
     );
-  }
 
-  Widget _buildFeaturedButton(BuildContext context) {
-    return ScaleClickable(
+  Widget _buildFeaturedButton(BuildContext context) => ScaleClickable(
       onTap: () {
         Navigator.pushNamed(
           context,
@@ -253,20 +244,18 @@ class CoursesScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 }
 
 // Widget الزرار المتكرر للمستويات
 class _LevelButton extends StatelessWidget {
+
+  const _LevelButton({required this.label, this.width, required this.onTap});
   final String label;
   final double? width;
   final VoidCallback onTap;
 
-  const _LevelButton({required this.label, this.width, required this.onTap});
-
   @override
-  Widget build(BuildContext context) {
-    return Expanded(
+  Widget build(BuildContext context) => Expanded(
       flex: width == null ? 1 : 0,
       child: ScaleClickable(
         onTap: onTap,
@@ -300,5 +289,4 @@ class _LevelButton extends StatelessWidget {
         ),
       ),
     );
-  }
 }

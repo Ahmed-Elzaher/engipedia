@@ -7,8 +7,7 @@ class TrendingCardWidget extends StatelessWidget {
   const TrendingCardWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       width: 345.w,
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(
@@ -92,10 +91,8 @@ class TrendingCardWidget extends StatelessWidget {
         ],
       ),
     );
-  }
 
-  Widget _buildTrendingItem(String category, String hashtag, String stats) {
-    return Column(
+  Widget _buildTrendingItem(String category, String hashtag, String stats) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -127,5 +124,4 @@ class TrendingCardWidget extends StatelessWidget {
         ),
       ],
     );
-  }
 }

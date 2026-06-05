@@ -4,11 +4,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../utils/app_styles.dart';
 
 class SocialLoginButton extends StatefulWidget {
-  final String text;
-  final String iconPath;
-  final VoidCallback onPressed;
-  final double iconWidth;
-  final double iconHeight;
 
   const SocialLoginButton({
     super.key,
@@ -18,6 +13,11 @@ class SocialLoginButton extends StatefulWidget {
     this.iconWidth = 24,
     this.iconHeight = 24,
   });
+  final String text;
+  final String iconPath;
+  final VoidCallback onPressed;
+  final double iconWidth;
+  final double iconHeight;
 
   @override
   State<SocialLoginButton> createState() => _SocialLoginButtonState();
@@ -27,8 +27,7 @@ class _SocialLoginButtonState extends State<SocialLoginButton> {
   bool _isPressed = false;
 
   @override
-  Widget build(BuildContext context) {
-    return Listener(
+  Widget build(BuildContext context) => Listener(
       onPointerDown: (_) => setState(() => _isPressed = true),
       onPointerUp: (_) => setState(() => _isPressed = false),
       onPointerCancel: (_) => setState(() => _isPressed = false),
@@ -83,5 +82,4 @@ class _SocialLoginButtonState extends State<SocialLoginButton> {
         ),
       ),
     );
-  }
 }

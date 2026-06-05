@@ -11,8 +11,7 @@ class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+  Widget build(BuildContext context) => Scaffold(
       // 💡 الشاشة دي مفيهاش Bottom Nav عشان ندي مساحة للمحتوى ونمنع الـ Overflow
       backgroundColor: const Color(0xFFE5E9FF),
       body: SafeArea(
@@ -60,5 +59,4 @@ class ProfileScreen extends StatelessWidget {
         ),
       ),
     );
-  }
 }

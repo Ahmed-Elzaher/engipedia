@@ -8,8 +8,7 @@ class StudyGroupsCardWidget extends StatelessWidget {
   const StudyGroupsCardWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       width: 345.w,
       // الارتفاع متحدد في فيجما بـ 246 تقريباً، بس يفضل نسيبه ياخد مساحته أو نحطه لو التصميم طالب كدا
       // height: 246.h,
@@ -139,10 +138,8 @@ class StudyGroupsCardWidget extends StatelessWidget {
         ),
       ),
     );
-  }
 
-  Widget _buildGroupItem(IconData icon, String title, String activeCount) {
-    return Row(
+  Widget _buildGroupItem(IconData icon, String title, String activeCount) => Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
@@ -196,5 +193,4 @@ class StudyGroupsCardWidget extends StatelessWidget {
         ),
       ],
     );
-  }
 }

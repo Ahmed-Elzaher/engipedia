@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "280171451470",
+    "project_id": "engipedia-dcc13",
+    "storage_bucket": "engipedia-dcc13.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:280171451470:android:2e480b588f9a78a4735f1f",
+        "android_client_info": {
+          "package_name": "com.example.engipedia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtJGB8xLUyZ-wpPkNFndhiYeHNjqXVJ0o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

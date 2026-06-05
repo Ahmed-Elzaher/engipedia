@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 
 class ScaleClickable extends StatefulWidget {
-  final Widget child;
-  final VoidCallback? onTap;
-  final double scaleFactor; // نسبة التصغير (0.95 مثلاً)
-  final Duration duration;
 
   const ScaleClickable({
     super.key,
@@ -13,6 +9,10 @@ class ScaleClickable extends StatefulWidget {
     this.scaleFactor = 0.96, // القيمة المثالية لليوزر إكسبرينس
     this.duration = const Duration(milliseconds: 150),
   });
+  final Widget child;
+  final VoidCallback? onTap;
+  final double scaleFactor; // نسبة التصغير (0.95 مثلاً)
+  final Duration duration;
 
   @override
   State<ScaleClickable> createState() => _ScaleClickableState();
@@ -22,8 +22,7 @@ class _ScaleClickableState extends State<ScaleClickable> {
   bool _isPressed = false;
 
   @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
+  Widget build(BuildContext context) => GestureDetector(
       // 💡 ده أهم سطر عشان يخلي أي مساحة فاضية جوه الكارت قابلة للضغط
       behavior: HitTestBehavior.opaque,
 
@@ -45,5 +44,4 @@ class _ScaleClickableState extends State<ScaleClickable> {
         child: widget.child,
       ),
     );
-  }
 }

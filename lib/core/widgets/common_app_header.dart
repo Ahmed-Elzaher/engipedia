@@ -6,26 +6,25 @@ import '../../../../core/utils/app_styles.dart';
 import '../../../../core/widgets/scale_clickable.dart';
 
 class CommonAppHeader extends SliverPersistentHeaderDelegate {
-  final String userName;
 
   CommonAppHeader({this.userName = "Zeyad Khaled Mohamed"});
+  final String userName;
 
   String getInitials(String name) {
-    List<String> nameParts = name.split(" ");
-    String initials = "";
+    final List<String> nameParts = name.split(' ');
+    String initials = '';
     if (nameParts.isNotEmpty && nameParts[0].isNotEmpty) {
       initials += nameParts[0][0].toUpperCase();
     }
     if (nameParts.length > 1 && nameParts[1].isNotEmpty) {
       initials += nameParts[1][0].toUpperCase();
     }
-    return initials.isEmpty ? "U" : initials;
+    return initials.isEmpty ? 'U' : initials;
   }
 
   @override
   Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return AnimatedContainer(
+      BuildContext context, double shrinkOffset, bool overlapsContent) => AnimatedContainer(
       duration: const Duration(milliseconds: 200),
       padding: EdgeInsets.symmetric(horizontal: 24.w),
       decoration: BoxDecoration(
@@ -136,14 +135,12 @@ class CommonAppHeader extends SliverPersistentHeaderDelegate {
         ],
       ),
     );
-  }
 
   // 🛠️ دالة مساعدة لضمان التمركز المطلق للأيقونات
   Widget _buildIconWrapper(
       {required IconData icon,
       required double size,
-      required VoidCallback onTap}) {
-    return ScaleClickable(
+      required VoidCallback onTap}) => ScaleClickable(
       onTap: onTap,
       child: Container(
         height: 40.h, // ثبتنا الارتفاع تماماً
@@ -155,7 +152,6 @@ class CommonAppHeader extends SliverPersistentHeaderDelegate {
         ),
       ),
     );
-  }
 
   @override
   double get maxExtent => 82.h;

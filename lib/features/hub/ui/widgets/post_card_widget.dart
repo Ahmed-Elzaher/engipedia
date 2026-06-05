@@ -6,8 +6,7 @@ class PostCardWidget extends StatelessWidget {
   const PostCardWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       width: 345.w,
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
       decoration: BoxDecoration(
@@ -127,10 +126,8 @@ class PostCardWidget extends StatelessWidget {
         ],
       ),
     );
-  }
 
-  Widget _buildInteractionButton(IconData icon, String label) {
-    return Row(
+  Widget _buildInteractionButton(IconData icon, String label) => Row(
       children: [
         Icon(icon, color: const Color(0xFF1349EC), size: 22.sp),
         SizedBox(width: 8.w),
@@ -143,5 +140,4 @@ class PostCardWidget extends StatelessWidget {
         ),
       ],
     );
-  }
 }

@@ -7,8 +7,7 @@ class ProfilePostsSection extends StatelessWidget {
   const ProfilePostsSection({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
+  Widget build(BuildContext context) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -26,11 +25,9 @@ class ProfilePostsSection extends StatelessWidget {
         _buildOriginalPost(),
       ],
     );
-  }
 
   // --- النوع الأول: البوست المشترك (Shared Post) ---
-  Widget _buildSharedPost() {
-    return _buildPostContainer(
+  Widget _buildSharedPost() => _buildPostContainer(
       height: 545.h,
       child: Column(
         children: [
@@ -86,11 +83,9 @@ class ProfilePostsSection extends StatelessWidget {
         ],
       ),
     );
-  }
 
   // --- النوع الثاني: المحتوى الأصلي (Original Content) ---
-  Widget _buildOriginalPost() {
-    return _buildPostContainer(
+  Widget _buildOriginalPost() => _buildPostContainer(
       height: 293.h,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,12 +104,10 @@ class ProfilePostsSection extends StatelessWidget {
         ],
       ),
     );
-  }
 
   // --- عناصر مساعدة مكررة ---
 
-  Widget _buildPostContainer({required double height, required Widget child}) {
-    return Container(
+  Widget _buildPostContainer({required double height, required Widget child}) => Container(
       width: 347.w,
       height: height,
       padding: EdgeInsets.all(16.w),
@@ -144,10 +137,8 @@ class ProfilePostsSection extends StatelessWidget {
         ),
       ),
     );
-  }
 
-  Widget _buildPostHeader(String subtitle) {
-    return Row(
+  Widget _buildPostHeader(String subtitle) => Row(
       children: [
         Container(
           width: 32.w,
@@ -164,10 +155,8 @@ class ProfilePostsSection extends StatelessWidget {
                 color: const Color(0xFF141C52))),
       ],
     );
-  }
 
-  Widget _buildAuthorRow(String name, String title) {
-    return Row(
+  Widget _buildAuthorRow(String name, String title) => Row(
       children: [
         const CircleAvatar(
             radius: 16,
@@ -185,10 +174,8 @@ class ProfilePostsSection extends StatelessWidget {
         ),
       ],
     );
-  }
 
-  Widget _buildPostActions(String likes, String comments, String? shares) {
-    return Padding(
+  Widget _buildPostActions(String likes, String comments, String? shares) => Padding(
       padding: EdgeInsets.only(top: 8.h),
       child: Row(
         children: [
@@ -202,10 +189,8 @@ class ProfilePostsSection extends StatelessWidget {
         ],
       ),
     );
-  }
 
-  Widget _buildActionItem(IconData icon, String count, {bool isShare = false}) {
-    return Row(
+  Widget _buildActionItem(IconData icon, String count, {bool isShare = false}) => Row(
       children: [
         Icon(icon,
             size: 18.sp,
@@ -216,5 +201,4 @@ class ProfilePostsSection extends StatelessWidget {
                 .copyWith(fontSize: 13.sp, color: const Color(0xFF141C52))),
       ],
     );
-  }
 }

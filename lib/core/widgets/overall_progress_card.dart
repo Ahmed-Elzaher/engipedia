@@ -7,8 +7,7 @@ class OverallProgressCard extends StatelessWidget {
   const OverallProgressCard({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       height: 107.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20.r),
@@ -88,5 +87,4 @@ class OverallProgressCard extends StatelessWidget {
         ),
       ),
     );
-  }
 }

@@ -12,13 +12,12 @@ import '../../features/forgot_password/ui/forgot_password_screen.dart';
 import '../../features/check_email/ui/check_email_screen.dart';
 import '../../features/home/ui/screens/main_screen.dart';
 import '../../features/hub/ui/hub_screen.dart';
-// 💡 لازم تعمل Import للملف ده عشان نستخدم getIt
 import '../../core/di/dependency_injection.dart';
 
 class AppRouter {
   Route? generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      case Routes.start_screen:
+      case Routes.startScreen:
         return MaterialPageRoute(builder: (_) => const StartScreen());
 
       case Routes.onboardingScreen:
@@ -27,7 +26,6 @@ class AppRouter {
       case Routes.signInScreen:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            // ✅ التصليح هنا: بننادي على الكيوبيت من getIt عشان يبعت الـ Repo أوتوماتيك
             create: (context) => getIt<SignInCubit>(),
             child: const SignInScreen(),
           ),
@@ -42,7 +40,6 @@ class AppRouter {
       case Routes.signUpScreen:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            // ✅ نفس الكلام هنا (مؤقتاً لحين عمل SignUpCubit)
             create: (context) => getIt<SignInCubit>(),
             child: const SignUpScreen(),
           ),
@@ -54,15 +51,14 @@ class AppRouter {
       case Routes.hubScreen:
         return MaterialPageRoute(builder: (_) => const HubScreen());
 
-      case '/profile':
+      case Routes.profileScreen:
         return MaterialPageRoute(builder: (_) => const ProfileScreen());
+
       case Routes.courseDetailsScreen:
-        // بنستقبل اسم الكورس اللي جاي من صفحة الكورسات
         final String courseTitle =
-            settings.arguments as String? ?? "Course Details";
+            settings.arguments as String? ?? 'Course Details';
         return MaterialPageRoute(
-          builder: (_) => CourseDetailsScreen(
-              courseTitle: courseTitle), // هنعدل الشاشة عشان تستقبله
+          builder: (_) => CourseDetailsScreen(courseTitle: courseTitle),
         );
 
       default:
