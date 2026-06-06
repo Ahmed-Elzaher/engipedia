@@ -8,10 +8,7 @@ import '../utils/app_decorations.dart';
 class CourseProgressItem extends StatelessWidget {
 
   const CourseProgressItem({
-    super.key,
-    required this.title,
-    required this.moduleInfo,
-    required this.progress,
+    required this.title, required this.moduleInfo, required this.progress, super.key,
   });
   final String title;
   final String moduleInfo;
@@ -109,7 +106,7 @@ class CourseProgressItem extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              "${(progress * 100).toInt()}%",
+                              '${(progress * 100).toInt()}%',
                               style: AppStyles.pMedium16.copyWith(
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.w500,

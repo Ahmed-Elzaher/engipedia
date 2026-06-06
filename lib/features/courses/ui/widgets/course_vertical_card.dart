@@ -7,12 +7,7 @@ import '../../../../core/widgets/scale_clickable.dart';
 class CourseVerticalCard extends StatelessWidget { // 💡 ضفنا المتغير ده عشان يستقبل الأكشن من بره
 
   const CourseVerticalCard({
-    super.key,
-    required this.title,
-    required this.doctor,
-    required this.level,
-    required this.lectures,
-    required this.onTap, // 💡 وطلبناه هنا في الكونسراكتور
+    required this.title, required this.doctor, required this.level, required this.lectures, required this.onTap, // 💡 وطلبناه هنا في الكونسراكتور, super.key,
   });
   final String title;
   final String doctor;
@@ -76,7 +71,7 @@ class CourseVerticalCard extends StatelessWidget { // 💡 ضفنا المتغي
                           style: AppStyles.pMedium16.copyWith(
                               color: const Color(0xFF0A0E29), fontSize: 14.sp)),
                       SizedBox(height: 8.h),
-                      Text("level $level",
+                      Text('level $level',
                           style: AppStyles.pMedium16.copyWith(
                               color: const Color(0xFF0A0E29), fontSize: 13.sp)),
                       SizedBox(height: 4.h),
@@ -102,7 +97,7 @@ class CourseVerticalCard extends StatelessWidget { // 💡 ضفنا المتغي
                       ],
                     ),
                     child: Center(
-                      child: Text("continue",
+                      child: Text('continue',
                           style: AppStyles.pMedium16.copyWith(
                               color: const Color(0xFFEAEDFA), fontSize: 14.sp)),
                     ),

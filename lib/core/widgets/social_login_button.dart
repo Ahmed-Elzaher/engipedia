@@ -6,10 +6,7 @@ import '../utils/app_styles.dart';
 class SocialLoginButton extends StatefulWidget {
 
   const SocialLoginButton({
-    super.key,
-    required this.text,
-    required this.iconPath,
-    required this.onPressed,
+    required this.text, required this.iconPath, required this.onPressed, super.key,
     this.iconWidth = 24,
     this.iconHeight = 24,
   });

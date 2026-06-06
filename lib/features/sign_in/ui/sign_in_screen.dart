@@ -20,7 +20,6 @@ class SignInScreen extends StatefulWidget {
 
 class _SignInScreenState extends State<SignInScreen> {
   bool isPasswordHidden = true;
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -73,18 +72,17 @@ class _SignInScreenState extends State<SignInScreen> {
       );
 
   Widget _buildSignInButton() => BlocBuilder<SignInCubit, SignInState>(
-        builder: (context, state) {
-          return AppTextButton(
-            buttonText: state is SignInLoading ? "Loading..." : "Sign In",
-            onPressed: state is SignInLoading
-                ? () {}
-                : () {
-                    if (formKey.currentState!.validate()) {
-                      context.read<SignInCubit>().emitSignInStates();
-                    }
-                  },
-          );
-        },
+        builder: (context, state) => AppTextButton(
+          buttonText: state is SignInLoading ? "Loading..." : "Sign In",
+          onPressed: state is SignInLoading
+              ? () {}
+              : () {
+                  // التعديل: قراءة الـ Validation من الكوبيت
+                  if (context.read<SignInCubit>().formKey.currentState?.validate() == true) {
+                    context.read<SignInCubit>().emitSignInStates();
+                  }
+                },
+        ),
       );
 
   Widget _buildHeader() => Column(
@@ -103,7 +101,7 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           SizedBox(height: 16.h),
           Text(
-            "Welcome Back",
+            'Welcome Back',
             style: AppStyles.titleBoldMontserrat.copyWith(
               color: AppColors.primary900,
               fontSize: 25.sp,
@@ -111,7 +109,7 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           SizedBox(height: 8.h),
           Text(
-            "Sign in to access your courses, track\nyour progress, and continue your\nlearning journey",
+            'Sign in to access your courses, track\nyour progress, and continue your\nlearning journey',
             textAlign: TextAlign.center,
             style: AppStyles.pMedium16.copyWith(color: AppColors.primary700),
           ),
@@ -119,12 +117,13 @@ class _SignInScreenState extends State<SignInScreen> {
       );
 
   Widget _buildForm() => Form(
-        key: formKey,
+        // التعديل: ربط الـ Form بـ المفتاح الموجود في الكوبيت
+        key: context.read<SignInCubit>().formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             AppTextFormField(
-              labelText: "Email",
+              labelText: 'Email',
               controller: context.read<SignInCubit>().emailController,
               keyboardType: TextInputType.emailAddress,
               validator: (value) {
@@ -136,7 +135,7 @@ class _SignInScreenState extends State<SignInScreen> {
             ),
             SizedBox(height: 16.h),
             AppTextFormField(
-              labelText: "Password",
+              labelText: 'Password',
               controller: context.read<SignInCubit>().passwordController,
               isObscureText: isPasswordHidden,
               validator: (value) {
@@ -156,7 +155,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     ),
                     SizedBox(width: 4.w),
                     Text(
-                      isPasswordHidden ? "Hide" : "Show",
+                      isPasswordHidden ? 'Hide' : 'Show',
                       style: AppStyles.captionRegularMontserrat.copyWith(
                         color: const Color(0xFF0A0E29),
                         fontWeight: FontWeight.w600,
@@ -171,7 +170,7 @@ class _SignInScreenState extends State<SignInScreen> {
               onTap: () =>
                   Navigator.pushNamed(context, Routes.forgotPasswordScreen),
               child: Text(
-                "Forget Password",
+                'Forget Password',
                 style: AppStyles.captionRegularMontserrat.copyWith(
                   color: const Color(0xFF0A0E29),
                   fontWeight: FontWeight.w500,
@@ -188,7 +187,7 @@ class _SignInScreenState extends State<SignInScreen> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Text(
-              "Or Continue with",
+              'Or Continue with',
               style: AppStyles.pMedium16.copyWith(color: const Color(0xFF0A0E29)),
             ),
           ),
@@ -199,20 +198,18 @@ class _SignInScreenState extends State<SignInScreen> {
   Widget _buildSocialLogins() => Column(
         children: [
           SocialLoginButton(
-            text: "Continue With Google",
+            text: 'Continue With Google',
             iconPath: AppAssets.googleIcon,
             iconWidth: 24,
             iconHeight: 24,
-            // تعديل: استدعاء دالة تسجيل الدخول بجوجل من الكوبيت عند الضغط
             onPressed: () => context.read<SignInCubit>().continueWithGoogle(),
           ),
           SizedBox(height: 16.h),
           SocialLoginButton(
-            text: "Continue With Facebook",
+            text: 'Continue With Facebook',
             iconPath: AppAssets.facebookIcon,
             iconWidth: 32,
             iconHeight: 32,
-            // تعديل: استدعاء دالة تسجيل الدخول بفيسبوك من الكوبيت عند الضغط
             onPressed: () => context.read<SignInCubit>().continueWithFacebook(),
           ),
         ],
@@ -228,7 +225,7 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           SizedBox(height: 16.h),
           AppTextButton(
-            buttonText: "Sign up",
+            buttonText: 'Sign up',
             onPressed: () => Navigator.pushNamed(context, Routes.signUpScreen),
           ),
         ],
@@ -242,7 +239,7 @@ class _SignInScreenState extends State<SignInScreen> {
           );
         },
         backgroundColor: Colors.amber,
-        tooltip: "Developer Only - Go to Home",
-        child: const Text("Dev", style: TextStyle(fontSize: 10)),
+        tooltip: 'Developer Only - Go to Home',
+        child: const Text('Dev', style: TextStyle(fontSize: 10)),
       );
 }

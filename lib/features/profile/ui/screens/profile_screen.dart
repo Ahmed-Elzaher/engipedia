@@ -31,7 +31,7 @@ class ProfileScreen extends StatelessWidget {
                 onPressed: () =>
                     Navigator.pop(context), // يرجعك للشاشة اللي كنت فيها
               ),
-              title: Text("Profile", style: AppStyles.h4Bold20),
+              title: Text('Profile', style: AppStyles.h4Bold20),
               centerTitle: true,
             ),
 

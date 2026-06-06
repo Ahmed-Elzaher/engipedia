@@ -49,14 +49,14 @@ class CourseCurriculumCard extends StatelessWidget {
             itemBuilder: (context, index) => Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(lessons[index]["title"]!,
+                  Text(lessons[index]['title']!,
                       style: TextStyle(
                           fontFamily: 'Montserrat',
                           fontWeight: FontWeight.w500,
                           fontSize: 16.sp,
                           color: const Color(0xFF0A0E29))),
                   SizedBox(height: 4.h),
-                  Text(lessons[index]["time"]!,
+                  Text(lessons[index]['time']!,
                       style: TextStyle(
                           fontFamily: 'Montserrat',
                           fontSize: 12.sp,
@@ -80,7 +80,7 @@ class CourseCurriculumCard extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text("Search",
+          Text('Search',
               style: TextStyle(
                   color: const Color(0xFFEAEDFA),
                   fontSize: 16.sp,

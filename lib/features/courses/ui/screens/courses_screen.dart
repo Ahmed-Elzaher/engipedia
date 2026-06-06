@@ -57,41 +57,41 @@ class CoursesScreen extends StatelessWidget {
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
                   CourseVerticalCard(
-                    title: "Database Systems",
-                    doctor: "Dr. Nalha Beshri",
-                    level: "200",
-                    lectures: "10 Lecs",
+                    title: 'Database Systems',
+                    doctor: 'Dr. Nalha Beshri',
+                    level: '200',
+                    lectures: '10 Lecs',
                     onTap: () {
                       Navigator.pushNamed(
                         context,
                         Routes.courseDetailsScreen,
-                        arguments: "Database Systems",
+                        arguments: 'Database Systems',
                       );
                     },
                   ),
                   CourseVerticalCard(
-                    title: "Computer Network",
-                    doctor: "Dr. Mohamed Sabry Saraya",
-                    level: "200",
-                    lectures: "10 Lecs",
+                    title: 'Computer Network',
+                    doctor: 'Dr. Mohamed Sabry Saraya',
+                    level: '200',
+                    lectures: '10 Lecs',
                     onTap: () {
                       Navigator.pushNamed(
                         context,
                         Routes.courseDetailsScreen,
-                        arguments: "Computer Network",
+                        arguments: 'Computer Network',
                       );
                     },
                   ),
                   CourseVerticalCard(
-                    title: "PLC",
-                    doctor: "Dr. Mahmoud Moawad",
-                    level: "400",
-                    lectures: "12 Lecs",
+                    title: 'PLC',
+                    doctor: 'Dr. Mahmoud Moawad',
+                    level: '400',
+                    lectures: '12 Lecs',
                     onTap: () {
                       Navigator.pushNamed(
                         context,
                         Routes.courseDetailsScreen,
-                        arguments: "PLC",
+                        arguments: 'PLC',
                       );
                     },
                   ),
@@ -116,16 +116,16 @@ class CoursesScreen extends StatelessWidget {
                 color: Color(0xFF1349EC), size: 24),
             SizedBox(width: 12.w),
             Text(
-              "Academic Excellence",
+              'Academic Excellence',
               style: AppStyles.pMedium16.copyWith(color: AppColors.primary900),
             ),
           ],
         ),
         SizedBox(height: 12.h),
-        Text("Explore Your Courses", style: AppStyles.h3Bold25),
+        Text('Explore Your Courses', style: AppStyles.h3Bold25),
         SizedBox(height: 8.h),
         Text(
-          "Continue your journey through our curated collection of advanced linguistic studies and technical literature.",
+          'Continue your journey through our curated collection of advanced linguistic studies and technical literature.',
           style: AppStyles.smallRegular10.copyWith(
             fontSize: 13.sp,
             color: const Color(0xFF141C52),
@@ -140,21 +140,21 @@ class CoursesScreen extends StatelessWidget {
       children: [
         Row(
           children: [
-            _LevelButton(label: "level 0", onTap: () {}),
+            _LevelButton(label: 'level 0', onTap: () {}),
             SizedBox(width: 20.w),
-            _LevelButton(label: "level 100", onTap: () {}),
+            _LevelButton(label: 'level 100', onTap: () {}),
           ],
         ),
         SizedBox(height: 12.h),
         Row(
           children: [
-            _LevelButton(label: "level 200", onTap: () {}),
+            _LevelButton(label: 'level 200', onTap: () {}),
             SizedBox(width: 20.w),
-            _LevelButton(label: "level 300", onTap: () {}),
+            _LevelButton(label: 'level 300', onTap: () {}),
           ],
         ),
         SizedBox(height: 12.h),
-        _LevelButton(label: "level 400", width: double.infinity, onTap: () {}),
+        _LevelButton(label: 'level 400', width: double.infinity, onTap: () {}),
       ],
     );
 
@@ -175,12 +175,12 @@ class CoursesScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            "Embedded Systems",
+            'Embedded Systems',
             style: AppStyles.h3Bold25.copyWith(color: const Color(0xFFEAEDFA)),
           ),
           SizedBox(height: 12.h),
           Text(
-            "Learn how embedded systems are designed and used in real-world applications, combining hardware and software for efficient and reliable performance.",
+            'Learn how embedded systems are designed and used in real-world applications, combining hardware and software for efficient and reliable performance.',
             style: AppStyles.pMedium16.copyWith(
               color: const Color(0xFFEAEDFA),
               fontSize: 14.sp,
@@ -196,7 +196,7 @@ class CoursesScreen extends StatelessWidget {
               const Icon(Icons.access_time, color: Color(0xFFEAEDFA), size: 18),
               SizedBox(width: 8.w),
               Text(
-                "12h 45m left",
+                '12h 45m left',
                 style: AppStyles.pMedium16.copyWith(
                   color: const Color(0xFFEAEDFA),
                   fontSize: 13.sp,
@@ -213,7 +213,7 @@ class CoursesScreen extends StatelessWidget {
         Navigator.pushNamed(
           context,
           Routes.courseDetailsScreen,
-          arguments: "Embedded Systems",
+          arguments: 'Embedded Systems',
         );
       },
       child: Container(
@@ -235,7 +235,7 @@ class CoursesScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Continue Learning",
+              'Continue Learning',
               style: AppStyles.pMedium16.copyWith(color: AppColors.primary900),
             ),
             SizedBox(width: 8.w),
@@ -249,7 +249,7 @@ class CoursesScreen extends StatelessWidget {
 // Widget الزرار المتكرر للمستويات
 class _LevelButton extends StatelessWidget {
 
-  const _LevelButton({required this.label, this.width, required this.onTap});
+  const _LevelButton({required this.label, required this.onTap, this.width});
   final String label;
   final double? width;
   final VoidCallback onTap;

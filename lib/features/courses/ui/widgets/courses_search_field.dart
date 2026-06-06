@@ -54,7 +54,7 @@ class CoursesSearchField extends StatelessWidget {
                     child: TextField(
                       textAlignVertical: TextAlignVertical.center,
                       decoration: InputDecoration(
-                        hintText: "Search",
+                        hintText: 'Search',
                         hintStyle: AppStyles.pMedium16.copyWith(
                           color: const Color(0xFF0A0E29),
                           fontSize: 14.sp,

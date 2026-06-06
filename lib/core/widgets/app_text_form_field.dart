@@ -8,8 +8,7 @@ import '../utils/app_decorations.dart';
 class AppTextFormField extends StatelessWidget {
 
   const AppTextFormField({
-    super.key,
-    required this.labelText,
+    required this.labelText, super.key,
     this.labelRightWidget,
     this.isObscureText = false,
     this.controller,
@@ -27,8 +26,7 @@ class AppTextFormField extends StatelessWidget {
   Widget build(BuildContext context) => FormField<String>(
       validator: validator,
       initialValue: controller?.text,
-      builder: (FormFieldState<String> state) {
-        return Column(
+      builder: (state) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (labelText.isNotEmpty) ...[
@@ -122,7 +120,6 @@ class AppTextFormField extends StatelessWidget {
               ),
             ),
           ],
-        );
-      },
+        ),
     );
 }

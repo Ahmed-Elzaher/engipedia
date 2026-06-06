@@ -7,7 +7,7 @@ import '../../../../core/widgets/scale_clickable.dart';
 
 class CommonAppHeader extends SliverPersistentHeaderDelegate {
 
-  CommonAppHeader({this.userName = "Zeyad Khaled Mohamed"});
+  CommonAppHeader({this.userName = 'Zeyad Khaled Mohamed'});
   final String userName;
 
   String getInitials(String name) {
@@ -92,7 +92,7 @@ class CommonAppHeader extends SliverPersistentHeaderDelegate {
                         ),
                         SizedBox(height: 4.h),
                         Text(
-                          "zeyadkhaled@myu.com",
+                          'zeyadkhaled@myu.com',
                           style: AppStyles.smallRegular10.copyWith(
                             fontSize: 11.sp,
                             color: const Color(0xFF141C52).withOpacity(0.7),
@@ -100,7 +100,7 @@ class CommonAppHeader extends SliverPersistentHeaderDelegate {
                           ),
                         ),
                         Text(
-                          "Student",
+                          'Student',
                           style: AppStyles.smallRegular10.copyWith(
                             fontSize: 11.sp,
                             color: const Color(0xFF141C52).withOpacity(0.7),

@@ -79,7 +79,7 @@ class StudyGroupsCardWidget extends StatelessWidget {
                           color: const Color(0xFF177064), size: 24.sp),
                       SizedBox(width: 8.w),
                       Text(
-                        "Study Groups",
+                        'Study Groups',
                         style: AppStyles.h4Bold20
                             .copyWith(color: const Color(0xFF0A0E29)),
                       ),
@@ -87,10 +87,10 @@ class StudyGroupsCardWidget extends StatelessWidget {
                   ),
                   SizedBox(height: 24.h),
                   _buildGroupItem(
-                      Icons.memory, "Microprocessors", "12 Active Now"),
+                      Icons.memory, 'Microprocessors', '12 Active Now'),
                   SizedBox(height: 20.h),
                   _buildGroupItem(
-                      Icons.functions, "Advanced Calculus II", "5 Active Now"),
+                      Icons.functions, 'Advanced Calculus II', '5 Active Now'),
                   SizedBox(height: 32.h),
                   ScaleClickable(
                     onTap: () {},
@@ -119,7 +119,7 @@ class StudyGroupsCardWidget extends StatelessWidget {
                       ),
                       child: Center(
                         child: Text(
-                          "Join a Group",
+                          'Join a Group',
                           style: TextStyle(
                             fontFamily: 'Montserrat',
                             fontWeight: FontWeight.w500,

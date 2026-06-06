@@ -62,14 +62,14 @@ class ProfileHeaderWidget extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("Zeyad Khaled Mohamed",
+                            Text('Zeyad Khaled Mohamed',
                                 style: AppStyles.h4Bold20,
                                 overflow: TextOverflow.ellipsis),
                             SizedBox(height: 4.h),
-                            Text("CCE Student", style: AppStyles.pMedium16),
+                            Text('CCE Student', style: AppStyles.pMedium16),
                             SizedBox(height: 12.h),
                             Text(
-                              "Passionate about Computer Engineering and Hardware Design.",
+                              'Passionate about Computer Engineering and Hardware Design.',
                               style: AppStyles.smallRegular10.copyWith(
                                   fontSize: 13.sp, fontStyle: FontStyle.italic),
                             ),
@@ -80,9 +80,9 @@ class ProfileHeaderWidget extends StatelessWidget {
                               runSpacing: 8.h,
                               children: [
                                 _buildInfoItem(
-                                    Icons.location_on_outlined, "CAIRO, EGYPT"),
+                                    Icons.location_on_outlined, 'CAIRO, EGYPT'),
                                 _buildInfoItem(
-                                    Icons.link_rounded, "ENGIPEDIA.IO/ZEYAD"),
+                                    Icons.link_rounded, 'ENGIPEDIA.IO/ZEYAD'),
                               ],
                             ),
                           ],
@@ -152,7 +152,7 @@ class ProfileHeaderWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.r),
         ),
         child: Center(
-            child: Text("Edit Profile",
+            child: Text('Edit Profile',
                 style: AppStyles.pMedium16.copyWith(color: Colors.white))),
       ),
     );

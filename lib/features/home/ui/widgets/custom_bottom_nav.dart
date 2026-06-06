@@ -6,9 +6,7 @@ import '../../../../core/utils/app_styles.dart';
 class CustomBottomNav extends StatelessWidget {
 
   const CustomBottomNav({
-    super.key,
-    required this.currentIndex,
-    required this.onTabSelected,
+    required this.currentIndex, required this.onTabSelected, super.key,
   });
   final int currentIndex;
   final Function(int) onTabSelected;
@@ -30,7 +28,7 @@ class CustomBottomNav extends StatelessWidget {
       ), // تقليل المارجن قليلاً لشكل ألطف
       child: LayoutBuilder(
         builder: (context, constraints) {
-          double itemWidth = constraints.maxWidth / 5;
+          final double itemWidth = constraints.maxWidth / 5;
 
           return Stack(
             clipBehavior: Clip.none,
@@ -111,7 +109,7 @@ class CustomBottomNav extends StatelessWidget {
                   height: 65.h,
                   child: Row(
                     children: List.generate(5, (index) {
-                      bool isActive = currentIndex == index;
+                      final bool isActive = currentIndex == index;
                       return Expanded(
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,

@@ -29,8 +29,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         children: [
           _buildOnboardingItem(
             image: AppAssets.onb1,
-            title: "Engipedia: Study\nSmarter, Not Harder",
-            buttonText: "Next",
+            title: 'Engipedia: Study\nSmarter, Not Harder',
+            buttonText: 'Next',
             index: 0,
             titleWidth: 341,
             titleHeight: 60,
@@ -38,8 +38,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           _buildOnboardingItem(
             image: AppAssets.onb2,
-            title: "Decode Complexity.\nMaster Engineering",
-            buttonText: "Next",
+            title: 'Decode Complexity.\nMaster Engineering',
+            buttonText: 'Next',
             index: 1,
             titleWidth: 349,
             titleHeight: 48,
@@ -47,8 +47,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
           _buildOnboardingItem(
             image: AppAssets.onb3,
-            title: "Your AI-Powered Gateway\nto Engineering Excellence",
-            buttonText: "Begin Your Journey",
+            title: 'Your AI-Powered Gateway\nto Engineering Excellence',
+            buttonText: 'Begin Your Journey',
             index: 2,
             titleWidth: 345,
             titleHeight: 48,
@@ -89,7 +89,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 );
               },
               child: Padding(
-                padding: const EdgeInsets.all(4.0),
+                padding: const EdgeInsets.all(4),
                 child: Icon(
                   Icons.arrow_circle_left_outlined,
                   color: AppColors.white,
@@ -142,7 +142,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   width: 345.w,
                   // شيلنا الارتفاع الثابت (height: 25.h) عشان السطرين يظهروا كاملين
                   child: Text(
-                    "By proceeding to use Engipedia, you agree to our\nterms of services and privacy policy",
+                    'By proceeding to use Engipedia, you agree to our\nterms of services and privacy policy',
                     textAlign: TextAlign.center,
                     style: AppStyles.captionRegularMontserrat.copyWith(
                       color: AppColors.white, // أبيض

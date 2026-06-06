@@ -10,13 +10,13 @@ class CourseActionButtons extends StatelessWidget {
       children: [
         Row(
           children: [
-            _buildButton("Download Lecture", flex: 1, onTap: () {}),
+            _buildButton('Download Lecture', flex: 1, onTap: () {}),
             SizedBox(width: 8.w),
-            _buildButton("Download Section", flex: 1, onTap: () {}),
+            _buildButton('Download Section', flex: 1, onTap: () {}),
           ],
         ),
         SizedBox(height: 12.h),
-        _buildButton("Test Yourself", isFullWidth: true, onTap: () {}),
+        _buildButton('Test Yourself', isFullWidth: true, onTap: () {}),
       ],
     );
 

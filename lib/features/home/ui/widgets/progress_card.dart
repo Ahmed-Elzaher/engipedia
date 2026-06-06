@@ -73,7 +73,7 @@ class _ProgressCardState extends State<ProgressCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Your progress",
+                      'Your progress',
                       style: AppStyles.pMedium16.copyWith(
                         fontSize: 14.sp,
                         color: AppColors.primary900,
@@ -86,7 +86,7 @@ class _ProgressCardState extends State<ProgressCard> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          "35% to complete",
+                          '35% to complete',
                           style: AppStyles.h3Bold25.copyWith(
                             color: AppColors.primary900,
                             fontWeight: FontWeight.w600,
@@ -102,7 +102,7 @@ class _ProgressCardState extends State<ProgressCard> {
                             ),
                             SizedBox(width: 4.w),
                             Text(
-                              "39min",
+                              '39min',
                               style: AppStyles.smallRegular10.copyWith(
                                 color: AppColors.primary900,
                                 fontWeight: FontWeight.w500,

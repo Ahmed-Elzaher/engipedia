@@ -88,7 +88,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                   // العنوان
                   Text(
-                    "Forgot Password ?",
+                    'Forgot Password ?',
                     style: AppStyles.h3Bold25.copyWith(
                       color: AppColors.primary900,
                       height: 1.2, // line-height: 30px on 25px font
@@ -99,7 +99,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                   // النص الفرعي
                   Text(
-                    "Don’t Worry ! Please enter your email.\nwe will send you reset instructions.",
+                    'Don’t Worry ! Please enter your email.\nwe will send you reset instructions.',
                     textAlign: TextAlign.center,
                     style: AppStyles.pMedium16.copyWith(
                       color: AppColors.primary800,
@@ -113,7 +113,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      "Email",
+                      'Email',
                       style: AppStyles.pMedium16.copyWith(
                         color: AppColors.primary900,
                         fontWeight: FontWeight.w500,
@@ -123,7 +123,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   ),
                   SizedBox(height: 8.h),
                   AppTextFormField(
-                    labelText: "",
+                    labelText: '',
                     controller: emailController,
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
@@ -138,7 +138,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
                   // زرار الإرسال
                   AppTextButton(
-                    buttonText: "Send",
+                    buttonText: 'Send',
                     onPressed: () {
                       if (formKey.currentState!.validate()) {
                         Navigator.pushNamed(

@@ -15,6 +15,7 @@ class _CourseItemCardState extends State<CourseItemCard> {
   bool _isPressed = false;
 
   @override
+  // ignore: prefer_expression_function_bodies
   Widget build(BuildContext context) {
     // 💡 السر هنا: Align بيمنع الـ ListView إنها تمط الكارت غصب عنه
     return Align(
@@ -153,9 +154,8 @@ class _CourseItemCardState extends State<CourseItemCard> {
                           children: [
                             CircleAvatar(
                               radius: 12.r,
-                              backgroundImage:
-                                  const AssetImage('assets/images/pfp.jpg'),
                               backgroundColor: AppColors.primary400,
+                              child: Icon(Icons.person, size: 16.w, color: Colors.white),
                             ),
                             SizedBox(width: 8.w),
                             Expanded(

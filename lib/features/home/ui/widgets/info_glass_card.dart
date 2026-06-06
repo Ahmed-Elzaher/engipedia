@@ -6,10 +6,7 @@ import '../../../../core/utils/app_styles.dart';
 class InfoGlassCard extends StatefulWidget {
 
   const InfoGlassCard({
-    super.key,
-    required this.title,
-    required this.description,
-    required this.icon,
+    required this.title, required this.description, required this.icon, super.key,
     this.radius = 24.0,
   });
   final String title;
@@ -85,7 +82,7 @@ class _InfoGlassCardState extends State<InfoGlassCard> {
                       // 💡 هنا استخدمنا Montserrat Bold مع line-height 100% (1.0)
                       style: AppStyles.h4Bold20.copyWith(
                         color: const Color(0xFF0A0E29),
-                        height: 1.0,
+                        height: 1,
                       ),
                     ),
                     SizedBox(height: 12.h), // مسافة الفيجما

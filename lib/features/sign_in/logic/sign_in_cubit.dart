@@ -1,27 +1,27 @@
-import 'package:engipedia/features/sign_in/data/model/sign_in_request_body.dart';
-import 'package:engipedia/features/sign_in/data/sign_in_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
-// تعديل الـ Import لاستيراد الكلاس المطلوب حصراً من الحزمة الرسمية وتجنب الملفات المحلية
 import 'package:google_sign_in/google_sign_in.dart' show GoogleSignIn, GoogleSignInAccount, GoogleSignInAuthentication;
+
+import 'package:engipedia/features/sign_in/data/model/sign_in_request_body.dart';
+import 'package:engipedia/features/sign_in/data/sign_in_repo.dart';
 import 'sign_in_state.dart';
 
 class SignInCubit extends Cubit<SignInState> {
-  final SignInRepo _signInRepo;
-
   SignInCubit(this._signInRepo) : super(const SignInInitial());
+  
+  final SignInRepo _signInRepo;
 
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
-  // إزالة الـ alias واستخدام الكلاس المستورد مباشرة لضمان قراءته من الحزمة الرسمية
   final GoogleSignIn _googleSignIn = GoogleSignIn(scopes: ['email']);
 
   // 1. تسجيل الدخول العادي (إيميل وباسورد)
   Future<void> emitSignInStates() async {
-    if (!formKey.currentState!.validate()) return; 
+    // التعديل هنا: استخدام ? لحماية الكود من الكراش لو كان الـ Form غير مربوط
+    if (formKey.currentState?.validate() != true) return; 
 
     emit(const SignInLoading());
     try {
@@ -49,18 +49,11 @@ class SignInCubit extends Cubit<SignInState> {
       }
 
       final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
-
-      // نستخدم idToken لأنه المطلوب للـ Custom Backend
       final idToken = googleAuth.idToken;
 
       if (idToken != null) {
-        // الـ ربط الحقيقي: نرسل الـ idToken للـ Repo ومستقبل الـ Response الحقيقي
-        // final response = await _signInRepo.loginWithGoogle(idToken);
-        // emit(SignInSuccess(response));
-
-        // مؤقتاً لحين رد الباك إند:
-        await Future.delayed(const Duration(seconds: 1));
-        emit(const SignInSuccess('Google Login Success (Token Secured)'));
+        final response = await _signInRepo.loginWithGoogle(idToken);
+        emit(SignInSuccess(response));
       } else {
         emit(const SignInError(error: 'Could not retrieve Google ID Token'));
       }
@@ -80,16 +73,10 @@ class SignInCubit extends Cubit<SignInState> {
         final accessToken = result.accessToken?.tokenString;
 
         if (accessToken != null) {
-          // الـ ربط الحقيقي: نرسل الـ accessToken للـ Repo
-          // final response = await _signInRepo.loginWithFacebook(accessToken);
-          // emit(SignInSuccess(response));
-
-          // مؤقتاً لحين رد الباك إند:
-          await Future.delayed(const Duration(seconds: 1));
-          emit(const SignInSuccess('Facebook Login Success (Token Secured)'));
+          final response = await _signInRepo.loginWithFacebook(accessToken);
+          emit(SignInSuccess(response));
         } else {
-          emit(const SignInError(
-              error: 'Could not retrieve Facebook Access Token'));
+          emit(const SignInError(error: 'Could not retrieve Facebook Access Token'));
         }
       } else if (result.status == LoginStatus.cancelled) {
         emit(const SignInInitial());

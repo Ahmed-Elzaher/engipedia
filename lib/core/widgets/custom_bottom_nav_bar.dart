@@ -5,9 +5,7 @@ import '../../../../core/utils/app_colors.dart';
 class CustomBottomNavBar extends StatelessWidget {
 
   const CustomBottomNavBar({
-    super.key,
-    required this.currentIndex,
-    required this.onTap,
+    required this.currentIndex, required this.onTap, super.key,
   });
   final int currentIndex;
   final ValueChanged<int> onTap;

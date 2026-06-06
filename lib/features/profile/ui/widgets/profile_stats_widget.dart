@@ -9,12 +9,12 @@ class ProfileStatsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
       children: [
-        _buildStatCard("45", "Total Posts", Icons.edit_document),
+        _buildStatCard('45', 'Total Posts', Icons.edit_document),
         SizedBox(height: 16.h),
-        _buildStatCard("8", "Courses Completed", Icons.school_outlined),
+        _buildStatCard('8', 'Courses Completed', Icons.school_outlined),
         SizedBox(height: 16.h),
-        _buildStatCard("120", "Contributions", Icons.star_border_rounded,
-            suffix: "pts"),
+        _buildStatCard('120', 'Contributions', Icons.star_border_rounded,
+            suffix: 'pts'),
       ],
     );
 

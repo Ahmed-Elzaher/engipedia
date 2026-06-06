@@ -3,16 +3,18 @@ import 'package:engipedia/features/profile/ui/screens/profile_screen.dart';
 import 'package:engipedia/features/sign_up/ui/sign_up_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../features/start/ui/start_screen.dart';
+
+import '../../core/di/dependency_injection.dart';
+import '../../features/check_email/ui/check_email_screen.dart';
+import '../../features/forgot_password/ui/forgot_password_screen.dart';
+import '../../features/home/ui/screens/main_screen.dart';
+import '../../features/hub/ui/hub_screen.dart';
 import '../../features/onb/ui/onboarding_screen.dart';
 import '../../features/sign_in/logic/sign_in_cubit.dart';
 import '../../features/sign_in/ui/sign_in_screen.dart';
+import '../../features/sign_up/logic/sign_up_cubit.dart'; // إضافة الـ Import الخاص بالـ SignUpCubit
+import '../../features/start/ui/start_screen.dart';
 import 'routes.dart';
-import '../../features/forgot_password/ui/forgot_password_screen.dart';
-import '../../features/check_email/ui/check_email_screen.dart';
-import '../../features/home/ui/screens/main_screen.dart';
-import '../../features/hub/ui/hub_screen.dart';
-import '../../core/di/dependency_injection.dart';
 
 class AppRouter {
   Route? generateRoute(RouteSettings settings) {
@@ -40,7 +42,7 @@ class AppRouter {
       case Routes.signUpScreen:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            create: (context) => getIt<SignInCubit>(),
+            create: (context) => getIt<SignUpCubit>(), // تعديل الـ Cubit هنا ليكون للـ Sign Up
             child: const SignUpScreen(),
           ),
         );

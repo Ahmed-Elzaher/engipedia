@@ -1,10 +1,10 @@
 class ApiConstants {
   // الرابط الأساسي للسيرفر (غيره لما الباك-إند يبعتوه)
-  static const String apiBaseUrl = 'https://jsonplaceholder.typicode.com/';
+  static const String apiBaseUrl = "http://192.168.1.50:5000";
 
   // المسارات الخاصة بكل عملية
-  static const String login = 'posts';
-  static const String signUp = 'users';
+  static const String login = "/api/auth/login";
+  static const String signUp = "/api/auth/register";
 }
 
 class ApiErrors {

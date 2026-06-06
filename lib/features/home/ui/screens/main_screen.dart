@@ -1,10 +1,11 @@
 import 'package:engipedia/features/hub/ui/hub_screen.dart';
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
+
 import '../../../../features/courses/ui/screens/courses_screen.dart';
 // TODO: مسار شاشة الـ AI (مؤقتاً هنحط مكانها Container عشان ما تضربش)
 import '../../../../features/progress/ui/screens/progress_screen.dart';
 import '../widgets/custom_bottom_nav.dart';
+import 'home_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});

@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 class ScaleClickable extends StatefulWidget {
 
   const ScaleClickable({
-    super.key,
-    required this.child,
+    required this.child, super.key,
     this.onTap,
     this.scaleFactor = 0.96, // القيمة المثالية لليوزر إكسبرينس
     this.duration = const Duration(milliseconds: 150),

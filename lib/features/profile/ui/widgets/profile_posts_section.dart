@@ -11,7 +11,7 @@ class ProfilePostsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Recent Activity",
+          'Recent Activity',
           style: AppStyles.h3Bold25.copyWith(color: const Color(0xFF0A0E29)),
         ),
         SizedBox(height: 32.h),
@@ -31,7 +31,7 @@ class ProfilePostsSection extends StatelessWidget {
       height: 545.h,
       child: Column(
         children: [
-          _buildPostHeader("Zeyad shared a post • 2h ago"),
+          _buildPostHeader('Zeyad shared a post • 2h ago'),
           SizedBox(height: 12.h),
           // المحتوى الداخلي (Nested Content)
           Container(
@@ -54,9 +54,9 @@ class ProfilePostsSection extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildAuthorRow(
-                    "Dr. Sarah Ibrahim", "Professor of Computer Architecture"),
+                    'Dr. Sarah Ibrahim', 'Professor of Computer Architecture'),
                 SizedBox(height: 12.h),
-                Text("New findings in RISC-V optimization",
+                Text('New findings in RISC-V optimization',
                     style: AppStyles.h4Bold20.copyWith(fontSize: 18.sp)),
                 SizedBox(height: 8.h),
                 Text(
@@ -79,7 +79,7 @@ class ProfilePostsSection extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          _buildPostActions("1.2k", "48", "12"),
+          _buildPostActions('1.2k', '48', '12'),
         ],
       ),
     );
@@ -90,17 +90,17 @@ class ProfilePostsSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildPostHeader("Original content • 1 day ago"),
+          _buildPostHeader('Original content • 1 day ago'),
           SizedBox(height: 24.h),
-          Text("My first FPGA Implementation!", style: AppStyles.h4Bold20),
+          Text('My first FPGA Implementation!', style: AppStyles.h4Bold20),
           SizedBox(height: 16.h),
           Text(
-            "Just finished mapping a custom 8-bit CPU core onto a Spartan-7. The timing constraints were challenging but finally got it to run at 50MHz stable!",
+            'Just finished mapping a custom 8-bit CPU core onto a Spartan-7. The timing constraints were challenging but finally got it to run at 50MHz stable!',
             style: AppStyles.pMedium16.copyWith(fontSize: 14.sp, height: 1.5),
           ),
           const Spacer(),
           const Divider(color: Color(0x33FFFFFF)), // White 20%
-          _buildPostActions("236", "24", null),
+          _buildPostActions('236', '24', null),
         ],
       ),
     );

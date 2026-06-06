@@ -29,10 +29,10 @@ class HomeScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(height: 32.h),
-                    Text("Welcome Zeyad", style: AppStyles.h3Bold25),
+                    Text('Welcome Zeyad', style: AppStyles.h3Bold25),
                     SizedBox(height: 8.h),
                     Text(
-                      "Choose a course and begin your learning path",
+                      'Choose a course and begin your learning path',
                       style: AppStyles.pMedium16.copyWith(
                         color: const Color(0xFF222F44),
                       ),
@@ -40,7 +40,7 @@ class HomeScreen extends StatelessWidget {
                     SizedBox(height: 24.h),
                     const ProgressCard(),
                     SizedBox(height: 32.h),
-                    _buildSectionTitle("Your Courses"),
+                    _buildSectionTitle('Your Courses'),
                     SizedBox(height: 16.h),
                   ],
                 ),
@@ -80,77 +80,77 @@ class HomeScreen extends StatelessWidget {
 
   Widget _buildAboutSection() => Column(
       children: [
-        Text("About Engipedia", style: AppStyles.h3Bold25),
+        Text('About Engipedia', style: AppStyles.h3Bold25),
         SizedBox(height: 8.h),
         Text(
-          "Empowering future engineers through structured learning and a unified platform.",
+          'Empowering future engineers through structured learning and a unified platform.',
           style: AppStyles.pMedium16
               .copyWith(fontSize: 13.sp, color: const Color(0xFF0A0E29)),
           textAlign: TextAlign.center,
         ),
         SizedBox(height: 24.h),
         const InfoGlassCard(
-          title: "Our Mission",
+          title: 'Our Mission',
           description:
-              "To provide an accessible platform for engineering resources and student growth in a fast-evolving tech world.",
+              'To provide an accessible platform for engineering resources and student growth in a fast-evolving tech world.',
           icon: Icons.rocket_launch_rounded,
-          radius: 24.0,
+          radius: 24,
         ),
         const InfoGlassCard(
-          title: "Our Vision",
+          title: 'Our Vision',
           description:
-              "To become a global standard for student-led technical education, building a community of innovators solving real-world problems.",
+              'To become a global standard for student-led technical education, building a community of innovators solving real-world problems.',
           icon: Icons.visibility_rounded,
-          radius: 24.0,
+          radius: 24,
         ),
       ],
     );
 
   Widget _buildFeaturesSection() => Column(
       children: [
-        Text("Key Features", style: AppStyles.h3Bold25),
+        Text('Key Features', style: AppStyles.h3Bold25),
         SizedBox(height: 8.h),
         Text(
-          "Explore the main tools and features designed to enhance your learning experience.",
+          'Explore the main tools and features designed to enhance your learning experience.',
           style: AppStyles.pMedium16
               .copyWith(fontSize: 13.sp, color: const Color(0xFF0A0E29)),
           textAlign: TextAlign.center,
         ),
         SizedBox(height: 24.h),
         const InfoGlassCard(
-          title: "Structured Courses",
+          title: 'Structured Courses',
           description:
-              "Organized curriculum paths tailored for specific engineering majors.",
+              'Organized curriculum paths tailored for specific engineering majors.',
           icon: Icons.account_tree_rounded,
-          radius: 16.0,
+          radius: 16,
         ),
         const InfoGlassCard(
-          title: "Progress Tracking",
+          title: 'Progress Tracking',
           description:
-              "Visualize your learning journey with detailed performance metrics.",
+              'Visualize your learning journey with detailed performance metrics.',
           icon: Icons.insert_chart_rounded,
-          radius: 16.0,
+          radius: 16,
         ),
         const InfoGlassCard(
-          title: "Community Support",
+          title: 'Community Support',
           description:
-              "Connect with peers and mentors to solve complex problems together.",
+              'Connect with peers and mentors to solve complex problems together.',
           icon: Icons.groups_rounded,
-          radius: 16.0,
+          radius: 16,
         ),
         const InfoGlassCard(
-          title: "Resource Library",
+          title: 'Resource Library',
           description:
-              "Access a vast collection of textbooks and research papers.",
+              'Access a vast collection of textbooks and research papers.',
           icon: Icons.library_books_rounded,
-          radius: 16.0,
+          radius: 16,
         ),
         const InfoGlassCard(
-          title: "Mock Exams",
+          title: 'Mock Exams',
           description:
-              "Prepare for finals with real-time simulations and question banks.",
+              'Prepare for finals with real-time simulations and question banks.',
           icon: Icons.quiz_rounded,
-          radius: 16.0,
+          radius: 16,
         ),
       ],
     );

@@ -6,13 +6,9 @@ import '../utils/app_styles.dart';
 class ProgressStatsCard extends StatelessWidget {
 
   const ProgressStatsCard({
-    super.key,
-    required this.title,
-    required this.value,
-    required this.statusText,
+    required this.title, required this.value, required this.statusText, required String subTitle, super.key,
     this.icon,
     this.iconColor,
-    required String subTitle,
   });
   final String title;
   final String value;
@@ -31,9 +27,9 @@ class ProgressStatsCard extends StatelessWidget {
               color: Colors.black.withOpacity(0.25),
               offset: const Offset(0, 4),
               blurRadius: 4),
-          BoxShadow(
-              color: const Color(0x121F2687),
-              offset: const Offset(0, 8),
+          const BoxShadow(
+              color: Color(0x121F2687),
+              offset: Offset(0, 8),
               blurRadius: 32),
         ],
       ),
@@ -43,8 +39,8 @@ class ProgressStatsCard extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
           child: Container(
             padding: EdgeInsets.all(16.w),
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [Colors.white, Color(0xFFEAEDFA)],

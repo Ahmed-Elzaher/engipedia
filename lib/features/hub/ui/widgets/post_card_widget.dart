@@ -52,14 +52,14 @@ class PostCardWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Dr. Hala Bahi El-Din",
+                      'Dr. Hala Bahi El-Din',
                       style: AppStyles.pMedium16.copyWith(
                           color: const Color(0xFF0A0E29),
                           fontWeight: FontWeight.bold),
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      "Analog Communications • Faculty of Engineering • 2h ago",
+                      'Analog Communications • Faculty of Engineering • 2h ago',
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontStyle: FontStyle.italic,
@@ -118,9 +118,9 @@ class PostCardWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildInteractionButton(Icons.favorite_border, "128"),
-              _buildInteractionButton(Icons.chat_bubble_outline, "24"),
-              _buildInteractionButton(Icons.share_outlined, "Share"),
+              _buildInteractionButton(Icons.favorite_border, '128'),
+              _buildInteractionButton(Icons.chat_bubble_outline, '24'),
+              _buildInteractionButton(Icons.share_outlined, 'Share'),
             ],
           ),
         ],

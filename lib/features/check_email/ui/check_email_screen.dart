@@ -169,7 +169,7 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.25),
-            offset: Offset(0, 4),
+            offset: const Offset(0, 4),
             blurRadius: 20,
           ),
         ],
@@ -182,7 +182,7 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
   Widget _buildResendText() => RichText(
       textAlign: TextAlign.center,
       text: TextSpan(
-        text: "Don’t receive the email ? ",
+        text: 'Don’t receive the email ? ',
         style: AppStyles.captionRegularMontserrat.copyWith(
           color: AppColors.primary800,
           fontWeight: FontWeight.w500,
@@ -190,7 +190,7 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
         ),
         children: [
           TextSpan(
-            text: "Resend (13s)",
+            text: 'Resend (13s)',
             style: AppStyles.captionRegularMontserrat.copyWith(
               color: AppColors.primary900,
               fontWeight: FontWeight.w700, // Bold

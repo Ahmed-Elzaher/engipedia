@@ -34,7 +34,7 @@ class HubScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Recent Activity",
+                    Text('Recent Activity',
                         style: AppStyles.h3Bold25
                             .copyWith(color: const Color(0xFF141C52))),
                     SizedBox(height: 16.h),
@@ -85,12 +85,12 @@ class HubScreen extends StatelessWidget {
   Widget _buildFilterButtons() => Row(
       children: [
         _buildFilterButton(
-          title: "All",
+          title: 'All',
           gradientColors: const [Color(0xFF1E2A7B), Color(0xFF0A0E29)],
         ),
         SizedBox(width: 20.w),
         _buildFilterButton(
-          title: "My Dept",
+          title: 'My Dept',
           gradientColors: const [Color(0xFF5B6CD7), Color(0xFF141C52)],
         ),
       ],
@@ -189,7 +189,7 @@ class HubScreen extends StatelessWidget {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      "Share an update",
+                      'Share an update',
                       style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontStyle: FontStyle.italic,
@@ -205,9 +205,9 @@ class HubScreen extends StatelessWidget {
           SizedBox(height: 24.h),
           Row(
             children: [
-              _buildShareAction(Icons.image_outlined, "Image"),
+              _buildShareAction(Icons.image_outlined, 'Image'),
               SizedBox(width: 16.w),
-              _buildShareAction(Icons.attach_file_outlined, "File"),
+              _buildShareAction(Icons.attach_file_outlined, 'File'),
               const Spacer(),
               ScaleClickable(
                 onTap: () {},
@@ -231,7 +231,7 @@ class HubScreen extends StatelessWidget {
                     ],
                   ),
                   child: Text(
-                    "Post",
+                    'Post',
                     style: TextStyle(
                       fontFamily: 'Montserrat',
                       fontWeight: FontWeight.w500,

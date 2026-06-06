@@ -11,7 +11,7 @@ import '../../../../core/utils/app_styles.dart';
 
 class CourseDetailsScreen extends StatefulWidget {
 
-  const CourseDetailsScreen({super.key, required this.courseTitle});
+  const CourseDetailsScreen({required this.courseTitle, super.key});
   final String courseTitle;
 
   @override
@@ -106,7 +106,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
                     SizedBox(height: 12.h),
 
                     _buildCustomButton(
-                      text: "Test Yourself",
+                      text: 'Test Yourself',
                       isFullWidth: true,
                       onTap: () {},
                     ),
@@ -132,9 +132,9 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
         color: Colors.black,
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
-              color: Colors.black26, blurRadius: 10, offset: const Offset(0, 4))
+              color: Colors.black26, blurRadius: 10, offset: Offset(0, 4))
         ],
       ),
       child: ClipRRect(
@@ -150,9 +150,9 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
   Widget _buildActionButtons() => Row(
       mainAxisAlignment: MainAxisAlignment.center, // لضمان التوسط
       children: [
-        _buildCustomButton(text: "Download Lecture", onTap: () {}),
+        _buildCustomButton(text: 'Download Lecture', onTap: () {}),
         SizedBox(width: 8.w),
-        _buildCustomButton(text: "Download Section", onTap: () {}),
+        _buildCustomButton(text: 'Download Section', onTap: () {}),
       ],
     );
 
@@ -263,7 +263,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    lessons[index]["title"]!,
+                    lessons[index]['title']!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -274,7 +274,7 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    lessons[index]["time"]!,
+                    lessons[index]['time']!,
                     style: TextStyle(
                         fontFamily: 'Montserrat',
                         fontSize: 12.sp,

@@ -1,7 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'dart:async';
+
 import '../../../core/routing/routes.dart';
 import '../../../core/utils/app_assets.dart';
 

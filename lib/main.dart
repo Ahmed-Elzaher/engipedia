@@ -22,8 +22,7 @@ class EngipediaApp extends StatelessWidget {
       designSize: const Size(393, 852),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (context, child) {
-        return MaterialApp(
+      builder: (context, child) => MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Engipedia',
           theme: ThemeData(
@@ -32,7 +31,6 @@ class EngipediaApp extends StatelessWidget {
           ),
           initialRoute: Routes.startScreen,
           onGenerateRoute: AppRouter().generateRoute,
-        );
-      },
+        ),
     );
 }

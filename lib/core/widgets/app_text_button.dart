@@ -5,9 +5,7 @@ import '../utils/app_styles.dart';
 class AppTextButton extends StatefulWidget {
 
   const AppTextButton({
-    super.key,
-    required this.buttonText,
-    required this.onPressed,
+    required this.buttonText, required this.onPressed, super.key,
     this.width,
     this.height,
   });

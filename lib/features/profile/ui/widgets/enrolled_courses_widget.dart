@@ -28,16 +28,16 @@ class EnrolledCoursesWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Enrolled Courses",
+          Text('Enrolled Courses',
               style:
                   AppStyles.h4Bold20.copyWith(color: const Color(0xFF0A0E29))),
           SizedBox(height: 20.h),
           // بننادي على الدالة اللي بتبني كل سطر كورس
-          _buildCourseProgress("Computer Architecture", 0.75),
+          _buildCourseProgress('Computer Architecture', 0.75),
           SizedBox(height: 16.h),
-          _buildCourseProgress("Embedded Systems Pro", 0.40),
+          _buildCourseProgress('Embedded Systems Pro', 0.40),
           SizedBox(height: 16.h),
-          _buildCourseProgress("Signal Processing Basics", 0.90),
+          _buildCourseProgress('Signal Processing Basics', 0.90),
         ],
       ),
     );
@@ -51,7 +51,7 @@ class EnrolledCoursesWidget extends StatelessWidget {
             Text(name,
                 style: AppStyles.pMedium16
                     .copyWith(fontSize: 14.sp, color: const Color(0xFF0A0E29))),
-            Text("${(progress * 100).toInt()}%",
+            Text('${(progress * 100).toInt()}%',
                 style: AppStyles.pMedium16
                     .copyWith(fontSize: 14.sp, color: const Color(0xFF0A0E29))),
           ],

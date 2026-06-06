@@ -41,12 +41,12 @@ class OverallProgressCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Overall Progress",
+                      'Overall Progress',
                       style: AppStyles.h4Bold20.copyWith(fontSize: 18.sp),
                     ),
                     SizedBox(height: 4.h),
                     Text(
-                      "78%",
+                      '78%',
                       style: AppStyles.h4Bold20.copyWith(
                         fontSize: 24.sp,
                         color: const Color(0xFF0A0E29),
@@ -71,7 +71,7 @@ class OverallProgressCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      "+5%",
+                      '+5%',
                       style: TextStyle(
                         fontFamily: 'Space Grotesk',
                         fontWeight: FontWeight.bold,

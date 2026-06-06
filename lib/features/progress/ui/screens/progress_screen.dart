@@ -36,10 +36,10 @@ class ProgressScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Progress Dashboard", style: AppStyles.h3Bold25),
+                    Text('Progress Dashboard', style: AppStyles.h3Bold25),
                     SizedBox(height: 4.h),
                     Text(
-                      "Track your academic journey and milestones.",
+                      'Track your academic journey and milestones.',
                       style: AppStyles.pMedium16.copyWith(
                         fontSize: 14.sp,
                         color: AppColors.primary800,
@@ -59,9 +59,9 @@ class ProgressScreen extends StatelessWidget {
                   ScaleClickable(
                     onTap: () {},
                     child: const ProgressStatsCard(
-                      title: "Courses In Progress",
-                      value: "3",
-                      subTitle: "Ongoing",
+                      title: 'Courses In Progress',
+                      value: '3',
+                      subTitle: 'Ongoing',
                       statusText: '',
                     ),
                   ),
@@ -74,9 +74,9 @@ class ProgressScreen extends StatelessWidget {
                   ScaleClickable(
                     onTap: () {},
                     child: const ProgressStatsCard(
-                      title: "Study Streak",
-                      value: "15 Days",
-                      subTitle: "Fire!",
+                      title: 'Study Streak',
+                      value: '15 Days',
+                      subTitle: 'Fire!',
                       icon: Icons.local_fire_department,
                       iconColor: Color(0xFFF97316),
                       statusText: '',
@@ -90,7 +90,7 @@ class ProgressScreen extends StatelessWidget {
             SliverPadding(
               padding: EdgeInsets.fromLTRB(24.w, 40.h, 24.w, 16.h),
               sliver: SliverToBoxAdapter(
-                child: Text("Your Learning Journey", style: AppStyles.h3Bold25),
+                child: Text('Your Learning Journey', style: AppStyles.h3Bold25),
               ),
             ),
 
@@ -102,24 +102,24 @@ class ProgressScreen extends StatelessWidget {
                   ScaleClickable(
                     onTap: () {},
                     child: const CourseProgressItem(
-                        title: "Computer Architecture",
-                        moduleInfo: "Module 12 of 14",
+                        title: 'Computer Architecture',
+                        moduleInfo: 'Module 12 of 14',
                         progress: 0.85),
                   ),
                   SizedBox(height: 12.h),
                   ScaleClickable(
                     onTap: () {},
                     child: const CourseProgressItem(
-                        title: "Signal",
-                        moduleInfo: "Module 4 of 10",
+                        title: 'Signal',
+                        moduleInfo: 'Module 4 of 10',
                         progress: 0.40),
                   ),
                   SizedBox(height: 12.h),
                   ScaleClickable(
                     onTap: () {},
                     child: const CourseProgressItem(
-                        title: "Math 5",
-                        moduleInfo: "Module 6 of 10",
+                        title: 'Math 5',
+                        moduleInfo: 'Module 6 of 10',
                         progress: 0.60),
                   ),
                 ]),
@@ -233,7 +233,7 @@ class ProgressScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Pick up where you left off",
+                                'Pick up where you left off',
                                 style: TextStyle(
                                   fontFamily: 'Montserrat',
                                   fontSize: 13.sp,
@@ -243,7 +243,7 @@ class ProgressScreen extends StatelessWidget {
                               ),
                               SizedBox(height: 4.h),
                               Text(
-                                "Computer Architecture: Memory Hierarchy",
+                                'Computer Architecture: Memory Hierarchy',
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
@@ -268,7 +268,7 @@ class ProgressScreen extends StatelessWidget {
                         padding:
                             EdgeInsets.only(left: 68.w), // محاذاة مع النص فوق
                         child: Text(
-                          "Module 12: Exploring L1/L2 Cache optimization strategies.",
+                          'Module 12: Exploring L1/L2 Cache optimization strategies.',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -304,7 +304,7 @@ class ProgressScreen extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        "Continue Course",
+                        'Continue Course',
                         style: TextStyle(
                           fontFamily: 'Montserrat',
                           color: const Color(0xFFEAEDFA),

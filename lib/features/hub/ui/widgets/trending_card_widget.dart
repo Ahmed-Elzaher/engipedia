@@ -35,7 +35,7 @@ class TrendingCardWidget extends StatelessWidget {
                   color: const Color(0xFF177064), size: 24.sp),
               SizedBox(width: 8.w),
               Text(
-                "Trending",
+                'Trending',
                 style:
                     AppStyles.h4Bold20.copyWith(color: const Color(0xFF0A0E29)),
               ),
@@ -45,13 +45,13 @@ class TrendingCardWidget extends StatelessWidget {
 
           // 2. List of Trending Topics
           _buildTrendingItem(
-              "Engineering", "#ModulationTechniques", "1.2k students active"),
+              'Engineering', '#ModulationTechniques', '1.2k students active'),
           SizedBox(height: 24.h),
           _buildTrendingItem(
-              "Final Projects", "#AutomationLogic", "850 posts this week"),
+              'Final Projects', '#AutomationLogic', '850 posts this week'),
           SizedBox(height: 24.h),
           _buildTrendingItem(
-              "Career Prep", "#SummerInternships", "430 students active"),
+              'Career Prep', '#SummerInternships', '430 students active'),
           SizedBox(height: 24.h),
 
           // 3. View All Button
@@ -76,7 +76,7 @@ class TrendingCardWidget extends StatelessWidget {
               ),
               child: Center(
                 child: Text(
-                  "View All", // استبدل النص لو مختلف في فيجما
+                  'View All', // استبدل النص لو مختلف في فيجما
                   style: TextStyle(
                     fontFamily: 'Montserrat',
                     fontWeight: FontWeight.w500,

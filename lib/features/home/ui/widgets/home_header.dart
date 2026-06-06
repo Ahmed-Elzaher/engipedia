@@ -41,7 +41,7 @@ class HomeHeaderContent extends StatelessWidget {
           CircleAvatar(
             radius: 24.r, // كبرناها سيكا عشان تملى العين
             backgroundColor: AppColors.primary400, // لون مؤقت لحد ما تحط الصورة
-            backgroundImage: const AssetImage('assets/images/pfp.jpg'),
+             child: Icon(Icons.person, size: 16.w, color: Colors.white),
           ),
 
           SizedBox(width: 16.w),
@@ -53,7 +53,7 @@ class HomeHeaderContent extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  "Zeyad Khaled Mohamed",
+                  'Zeyad Khaled Mohamed',
                   style: AppStyles.pMedium16.copyWith(
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.5.w,
@@ -64,7 +64,7 @@ class HomeHeaderContent extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  "zeyadkhaled@myu.com",
+                  'zeyadkhaled@myu.com',
                   style: AppStyles.pMedium16.copyWith(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w400,
@@ -74,7 +74,7 @@ class HomeHeaderContent extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
                 Text(
-                  "Student",
+                  'Student',
                   style: AppStyles.pMedium16.copyWith(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w400,

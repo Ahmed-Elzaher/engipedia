@@ -5,7 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class GlassCard extends StatelessWidget {
 
   const GlassCard(
-      {super.key, required this.child, this.height, this.width, this.padding});
+      {required this.child, super.key, this.height, this.width, this.padding});
   final Widget child;
   final double? height;
   final double? width;
