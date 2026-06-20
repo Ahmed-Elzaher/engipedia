@@ -1,10 +1,36 @@
 class ApiConstants {
-  // الرابط الأساسي للسيرفر (غيره لما الباك-إند يبعتوه)
-  static const String apiBaseUrl = "http://192.168.1.50:5000";
+  // الرابط الأساسي للسيرفر (تم التعديل للرابط المحلي عبر Wi-Fi باستخدام IP المضيف)
+  static const String apiBaseUrl = 'http://192.168.1.50:5000';
 
-  // المسارات الخاصة بكل عملية
-  static const String login = "/api/auth/login";
-  static const String signUp = "/api/auth/register";
+  // ==================== Auth Endpoints ====================
+  static const String login = '/api/auth/login';
+  static const String signUp = '/api/auth/register';
+  static const String logout = '/api/auth/logout';
+  static const String getMe = '/api/auth/me';
+  static const String updateDetails = '/api/auth/updatedetails';
+  static const String updatePassword = '/api/auth/updatepassword';
+  static const String forgotPassword = '/api/auth/forgotpassword';
+  static const String resetPassword = '/api/auth/resetpassword';
+  static const String socialLogin = '/api/auth/social';
+
+  // ==================== Subjects (Courses) Endpoints ====================
+  static const String subjects = '/api/subjects';
+  static const String enrolledCourses = '/api/subjects/enrolled';
+  static const String enrollCourse = '/api/subjects';
+
+  // ==================== Lectures Endpoints ====================
+  static const String lectures = '/api/lectures';
+
+  // ==================== Student Progress Endpoints ====================
+  static const String studentStats = '/api/student/stats';
+  static const String logStudyTime = '/api/student/log-time';
+  static const String updateProgress = '/api/student/course';
+
+  // ==================== Community Endpoints ====================
+  static const String community = '/api/community';
+  static const String communityUserPosts = '/api/community/user';
+  static const String likePost = '/api/community/like';
+  static const String commentPost = '/api/community/comment';
 }
 
 class ApiErrors {

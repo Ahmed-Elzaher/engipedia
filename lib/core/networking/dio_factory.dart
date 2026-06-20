@@ -1,12 +1,15 @@
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../utils/token_manager.dart';
+import 'auth_interceptor.dart';
+
 class DioFactory {
   DioFactory._();
 
   static Dio? _dio;
 
-  static Dio getDio() {
+  static Dio getDio({TokenManager? tokenManager}) {
     const Duration timeout = Duration(seconds: 30);
 
     if (_dio == null) {
@@ -19,12 +22,18 @@ class DioFactory {
           'Content-Type': 'application/json',
         };
 
-      _addDioInterceptor();
+      _addDioInterceptor(tokenManager);
     }
     return _dio!;
   }
 
-  static void _addDioInterceptor() {
+  static void _addDioInterceptor(TokenManager? tokenManager) {
+    // Add Auth Interceptor
+    if (tokenManager != null) {
+      _dio?.interceptors.add(AuthInterceptor(tokenManager));
+    }
+
+    // Add Logger
     _dio?.interceptors.add(
       PrettyDioLogger(
         requestBody: true,

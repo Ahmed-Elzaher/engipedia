@@ -19,10 +19,10 @@ class EngipediaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ScreenUtilInit(
-      designSize: const Size(393, 852),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) => MaterialApp(
+        designSize: const Size(393, 852),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) => MaterialApp(
           debugShowCheckedModeBanner: false,
           title: 'Engipedia',
           theme: ThemeData(
@@ -32,5 +32,5 @@ class EngipediaApp extends StatelessWidget {
           initialRoute: Routes.startScreen,
           onGenerateRoute: AppRouter().generateRoute,
         ),
-    );
+      );
 }

@@ -1,5 +1,8 @@
+import 'package:engipedia/core/di/dependency_injection.dart';
+import 'package:engipedia/core/utils/token_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_styles.dart';
 
@@ -10,10 +13,11 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
     BuildContext context,
     double shrinkOffset,
     bool overlapsContent,
-  ) => Container(
-      color: AppColors.primary100,
-      child: const HomeHeaderContent(),
-    );
+  ) =>
+      Container(
+        color: AppColors.primary100,
+        child: const HomeHeaderContent(),
+      );
 
   @override
   // كبرنا الارتفاع هنا عشان يدي براح للنصوص وميحصلش Overflow
@@ -23,7 +27,8 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
   double get minExtent => 115.h;
 
   @override
-  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) => false;
+  bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
+      false;
 }
 
 // 2. محتوى الهيدر نفسه (الـ UI)
@@ -31,7 +36,12 @@ class HomeHeaderContent extends StatelessWidget {
   const HomeHeaderContent({super.key});
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) {
+    final tokenManager = getIt<TokenManager>();
+    final userName = tokenManager.getUserName() ?? 'User Name';
+    final userEmail = tokenManager.getUserEmail() ?? 'user@email.com';
+
+    return Padding(
       // قللنا الـ vertical padding شوية عشان الكلام ياخد راحته
       padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
       child: Row(
@@ -41,7 +51,7 @@ class HomeHeaderContent extends StatelessWidget {
           CircleAvatar(
             radius: 24.r, // كبرناها سيكا عشان تملى العين
             backgroundColor: AppColors.primary400, // لون مؤقت لحد ما تحط الصورة
-             child: Icon(Icons.person, size: 16.w, color: Colors.white),
+            child: Icon(Icons.person, size: 16.w, color: Colors.white),
           ),
 
           SizedBox(width: 16.w),
@@ -53,7 +63,7 @@ class HomeHeaderContent extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Zeyad Khaled Mohamed',
+                  userName,
                   style: AppStyles.pMedium16.copyWith(
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.5.w,
@@ -64,7 +74,7 @@ class HomeHeaderContent extends StatelessWidget {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'zeyadkhaled@myu.com',
+                  userEmail,
                   style: AppStyles.pMedium16.copyWith(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.w400,
@@ -120,4 +130,5 @@ class HomeHeaderContent extends StatelessWidget {
         ],
       ),
     );
+  }
 }

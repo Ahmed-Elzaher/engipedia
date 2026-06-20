@@ -1,3 +1,4 @@
+import 'package:engipedia/features/ai_assistant/ui/ai_assistant_screen.dart';
 import 'package:engipedia/features/courses/ui/screens/course_details_screen.dart';
 import 'package:engipedia/features/profile/ui/screens/profile_screen.dart';
 import 'package:engipedia/features/sign_up/ui/sign_up_screen.dart';
@@ -6,6 +7,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../core/di/dependency_injection.dart';
 import '../../features/check_email/ui/check_email_screen.dart';
+import '../../features/courses/data/model/subject_model.dart';
+import '../../features/forgot_password/logic/forgot_password_cubit.dart';
+import '../../features/forgot_password/ui/create_new_password_screen.dart';
 import '../../features/forgot_password/ui/forgot_password_screen.dart';
 import '../../features/home/ui/screens/main_screen.dart';
 import '../../features/hub/ui/hub_screen.dart';
@@ -34,21 +38,43 @@ class AppRouter {
         );
 
       case Routes.forgotPasswordScreen:
-        return MaterialPageRoute(builder: (_) => const ForgotPasswordScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => getIt<ForgotPasswordCubit>(),
+            child: const ForgotPasswordScreen(),
+          ),
+        );
 
       case Routes.checkEmailScreen:
-        return MaterialPageRoute(builder: (_) => const CheckEmailScreen());
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider.value(
+            value: getIt<ForgotPasswordCubit>(),
+            child: const CheckEmailScreen(),
+          ),
+        );
+
+      case Routes.createNewPasswordScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider.value(
+            value: getIt<ForgotPasswordCubit>(),
+            child: const CreateNewPasswordScreen(),
+          ),
+        );
 
       case Routes.signUpScreen:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            create: (context) => getIt<SignUpCubit>(), // تعديل الـ Cubit هنا ليكون للـ Sign Up
+            create: (context) =>
+                getIt<SignUpCubit>(), // تعديل الـ Cubit هنا ليكون للـ Sign Up
             child: const SignUpScreen(),
           ),
         );
 
       case Routes.homeScreen:
         return MaterialPageRoute(builder: (_) => const MainScreen());
+
+      case Routes.aiAssistantScreen:
+        return MaterialPageRoute(builder: (_) => const AiAssistantScreen());
 
       case Routes.hubScreen:
         return MaterialPageRoute(builder: (_) => const HubScreen());
@@ -57,10 +83,9 @@ class AppRouter {
         return MaterialPageRoute(builder: (_) => const ProfileScreen());
 
       case Routes.courseDetailsScreen:
-        final String courseTitle =
-            settings.arguments as String? ?? 'Course Details';
+        final subject = settings.arguments as SubjectModel?;
         return MaterialPageRoute(
-          builder: (_) => CourseDetailsScreen(courseTitle: courseTitle),
+          builder: (_) => CourseDetailsScreen(subject: subject),
         );
 
       default:

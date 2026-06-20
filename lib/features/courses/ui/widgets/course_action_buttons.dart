@@ -7,18 +7,18 @@ class CourseActionButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-      children: [
-        Row(
-          children: [
-            _buildButton('Download Lecture', flex: 1, onTap: () {}),
-            SizedBox(width: 8.w),
-            _buildButton('Download Section', flex: 1, onTap: () {}),
-          ],
-        ),
-        SizedBox(height: 12.h),
-        _buildButton('Test Yourself', isFullWidth: true, onTap: () {}),
-      ],
-    );
+        children: [
+          Row(
+            children: [
+              _buildButton('Download Lecture', flex: 1, onTap: () {}),
+              SizedBox(width: 8.w),
+              _buildButton('Download Section', flex: 1, onTap: () {}),
+            ],
+          ),
+          SizedBox(height: 12.h),
+          _buildButton('Test Yourself', isFullWidth: true, onTap: () {}),
+        ],
+      );
 
   Widget _buildButton(String text,
       {required VoidCallback onTap, int flex = 1, bool isFullWidth = false}) {
@@ -35,7 +35,7 @@ class CourseActionButtons extends StatelessWidget {
             topLeft: Radius.circular(12.r), bottomRight: Radius.circular(12.r)),
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withOpacity(0.25),
+              color: Colors.black.withValues(alpha: 0.25),
               offset: const Offset(0, 4),
               blurRadius: 10)
         ],

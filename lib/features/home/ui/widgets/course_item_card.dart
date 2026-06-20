@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_styles.dart';
+import '../../../courses/data/model/enrolled_course_model.dart';
 
 class CourseItemCard extends StatefulWidget {
-  const CourseItemCard({super.key});
+  const CourseItemCard({required this.course, super.key});
+  final EnrolledCourseModel course;
 
   @override
   State<CourseItemCard> createState() => _CourseItemCardState();
@@ -98,7 +100,7 @@ class _CourseItemCardState extends State<CourseItemCard> {
                         ),
                         alignment: Alignment.centerLeft,
                         child: Container(
-                          width: 90.w,
+                          width: (widget.course.progress / 100) * 139.w,
                           height: 12.h,
                           decoration: BoxDecoration(
                             color: const Color(0xFF10B981),
@@ -116,7 +118,7 @@ class _CourseItemCardState extends State<CourseItemCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Embedded Systems',
+                              widget.course.courseName,
                               style: AppStyles.pMedium16.copyWith(
                                 color: const Color(0xFF0A0E29),
                                 fontWeight: FontWeight.w600,
@@ -125,57 +127,11 @@ class _CourseItemCardState extends State<CourseItemCard> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                             ),
-                            SizedBox(
-                                height: 12
-                                    .h), // 💡 مسافة الفيجما بين العنوان والوصف
-                            Text(
-                              'Hardware & software control systems',
-                              style: AppStyles.pMedium16.copyWith(
-                                color: const Color(0xFF0A0E29),
-                                fontWeight: FontWeight.w400,
-                                fontSize: 12.sp,
-                              ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
                           ],
                         ),
                       ),
 
-                      SizedBox(
-                          height: 12.h), // 💡 مسافة الفيجما بين الوصف والدكتور
-
-                      // 4. الدكتور
-                      SizedBox(
-                        width: 139.w,
-                        height: 25.h,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CircleAvatar(
-                              radius: 12.r,
-                              backgroundColor: AppColors.primary400,
-                              child: Icon(Icons.person, size: 16.w, color: Colors.white),
-                            ),
-                            SizedBox(width: 8.w),
-                            Expanded(
-                              child: Text(
-                                'Dr. Mohamed Moawad',
-                                style: AppStyles.pMedium16.copyWith(
-                                  color: const Color(0xFF0A0E29),
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 12.sp,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-
-                      SizedBox(
-                          height: 8.h), // 💡 مسافة الفيجما بين الدكتور والزرار
+                      const Spacer(),
 
                       // 5. زرار Continue
                       Container(
@@ -206,7 +162,9 @@ class _CourseItemCardState extends State<CourseItemCard> {
                             onTap: () {},
                             child: Center(
                               child: Text(
-                                'continue',
+                                widget.course.completed
+                                    ? 'completed'
+                                    : 'continue',
                                 style: AppStyles.pMedium16.copyWith(
                                   color: const Color(0xFFEAEDFA),
                                   fontSize: 14.sp,

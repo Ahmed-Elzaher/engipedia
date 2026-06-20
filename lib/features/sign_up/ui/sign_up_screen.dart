@@ -2,9 +2,10 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../core/routing/routes.dart';
-import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_assets.dart';
+import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_styles.dart';
 import '../../../core/widgets/app_text_button.dart';
 import '../../../core/widgets/app_text_form_field.dart';
@@ -127,14 +128,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SizedBox(height: 46.h),
                       _buildInputBlock(
                         label: 'First Name',
-                        controller: context.read<SignUpCubit>().firstNameController,
+                        controller:
+                            context.read<SignUpCubit>().firstNameController,
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your first name' : null,
                       ),
                       SizedBox(height: 24.h),
                       _buildInputBlock(
                         label: 'Last Name',
-                        controller: context.read<SignUpCubit>().lastNameController,
+                        controller:
+                            context.read<SignUpCubit>().lastNameController,
                         validator: (value) =>
                             value!.isEmpty ? 'Enter your last name' : null,
                       ),
@@ -149,7 +152,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SizedBox(height: 24.h),
                       _buildInputBlock(
                         label: 'Password',
-                        controller: context.read<SignUpCubit>().passwordController,
+                        controller:
+                            context.read<SignUpCubit>().passwordController,
                         isPassword: true,
                         isHidden: isPasswordHidden,
                         onToggleVisibility: () {
@@ -165,7 +169,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SizedBox(height: 24.h),
                       _buildInputBlock(
                         label: 'Confirm Password',
-                        controller: context.read<SignUpCubit>().confirmPasswordController,
+                        controller: context
+                            .read<SignUpCubit>()
+                            .confirmPasswordController,
                         isPassword: true,
                         isHidden: isConfirmPasswordHidden,
                         onToggleVisibility: () {
@@ -175,28 +181,38 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         },
                         validator: (value) {
                           if (value!.isEmpty) return 'Confirm your password';
-                          if (value != context.read<SignUpCubit>().passwordController.text) {
+                          if (value !=
+                              context
+                                  .read<SignUpCubit>()
+                                  .passwordController
+                                  .text) {
                             return 'Passwords do not match';
                           }
                           return null;
                         },
                       ),
                       SizedBox(height: 40.h),
-                      
+
                       // زرار التسجيل
                       BlocBuilder<SignUpCubit, SignUpState>(
-                        builder: (context, state) {
-                          return AppTextButton(
-                            buttonText: state is SignUpLoading ? 'Loading...' : 'Sign up',
-                            onPressed: state is SignUpLoading
-                                ? () {}
-                                : () {
-                                    if (context.read<SignUpCubit>().formKey.currentState?.validate() == true) {
-                                      context.read<SignUpCubit>().emitSignUpStates();
-                                    }
-                                  },
-                          );
-                        },
+                        builder: (context, state) => AppTextButton(
+                          buttonText:
+                              state is SignUpLoading ? 'Loading...' : 'Sign up',
+                          onPressed: state is SignUpLoading
+                              ? () {}
+                              : () {
+                                  if (context
+                                          .read<SignUpCubit>()
+                                          .formKey
+                                          .currentState
+                                          ?.validate() ==
+                                      true) {
+                                    context
+                                        .read<SignUpCubit>()
+                                        .emitSignUpStates();
+                                  }
+                                },
+                        ),
                       ),
 
                       SizedBox(height: 32.h),
@@ -216,8 +232,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             ),
                           ),
                           const Expanded(
-                              child:
-                                  Divider(color: Color(0xFF0A0E29), thickness: 1)),
+                              child: Divider(
+                                  color: Color(0xFF0A0E29), thickness: 1)),
                         ],
                       ),
                       SizedBox(height: 24.h),
@@ -226,7 +242,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         iconPath: AppAssets.googleIcon,
                         iconWidth: 24,
                         iconHeight: 24,
-                        onPressed: () => context.read<SignUpCubit>().continueWithGoogle(),
+                        onPressed: () {
+                          context.read<SignUpCubit>().continueWithGoogle();
+                        },
                       ),
                       SizedBox(height: 16.h),
                       SocialLoginButton(
@@ -234,7 +252,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         iconPath: AppAssets.facebookIcon,
                         iconWidth: 32,
                         iconHeight: 32,
-                        onPressed: () => context.read<SignUpCubit>().continueWithFacebook(),
+                        onPressed: () {
+                          // TODO: Implement Facebook Sign Up
+                        },
                       ),
                       SizedBox(height: 40.h),
                     ],
@@ -255,7 +275,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
     VoidCallback? onToggleVisibility,
     String? Function(String?)? validator,
     TextInputType? keyboardType,
-  }) => SizedBox(
+  }) =>
+      SizedBox(
         width: 345.w,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

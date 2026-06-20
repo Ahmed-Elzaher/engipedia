@@ -1,14 +1,16 @@
 import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../utils/app_styles.dart';
+
 import '../utils/app_colors.dart';
 import '../utils/app_decorations.dart';
+import '../utils/app_styles.dart';
 
 class AppTextFormField extends StatelessWidget {
-
   const AppTextFormField({
-    required this.labelText, super.key,
+    required this.labelText,
+    super.key,
     this.labelRightWidget,
     this.isObscureText = false,
     this.controller,
@@ -24,9 +26,9 @@ class AppTextFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FormField<String>(
-      validator: validator,
-      initialValue: controller?.text,
-      builder: (state) => Column(
+        validator: validator,
+        initialValue: controller?.text,
+        builder: (state) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (labelText.isNotEmpty) ...[
@@ -121,5 +123,5 @@ class AppTextFormField extends StatelessWidget {
             ),
           ],
         ),
-    );
+      );
 }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
 class ScaleClickable extends StatefulWidget {
-
   const ScaleClickable({
-    required this.child, super.key,
+    required this.child,
+    super.key,
     this.onTap,
     this.scaleFactor = 0.96, // القيمة المثالية لليوزر إكسبرينس
     this.duration = const Duration(milliseconds: 150),
@@ -22,25 +22,25 @@ class _ScaleClickableState extends State<ScaleClickable> {
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-      // 💡 ده أهم سطر عشان يخلي أي مساحة فاضية جوه الكارت قابلة للضغط
-      behavior: HitTestBehavior.opaque,
+        // 💡 ده أهم سطر عشان يخلي أي مساحة فاضية جوه الكارت قابلة للضغط
+        behavior: HitTestBehavior.opaque,
 
-      onTapDown: (_) {
-        if (widget.onTap != null) setState(() => _isPressed = true);
-      },
-      onTapUp: (_) {
-        if (widget.onTap != null) setState(() => _isPressed = false);
-      },
-      onTapCancel: () {
-        if (widget.onTap != null) setState(() => _isPressed = false);
-      },
-      onTap: widget.onTap,
+        onTapDown: (_) {
+          if (widget.onTap != null) setState(() => _isPressed = true);
+        },
+        onTapUp: (_) {
+          if (widget.onTap != null) setState(() => _isPressed = false);
+        },
+        onTapCancel: () {
+          if (widget.onTap != null) setState(() => _isPressed = false);
+        },
+        onTap: widget.onTap,
 
-      child: AnimatedScale(
-        scale: _isPressed ? widget.scaleFactor : 1.0,
-        duration: widget.duration,
-        curve: Curves.easeInOut, // عشان الحركة تكون سموث
-        child: widget.child,
-      ),
-    );
+        child: AnimatedScale(
+          scale: _isPressed ? widget.scaleFactor : 1.0,
+          duration: widget.duration,
+          curve: Curves.easeInOut, // عشان الحركة تكون سموث
+          child: widget.child,
+        ),
+      );
 }

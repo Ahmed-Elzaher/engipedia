@@ -1,13 +1,17 @@
 import 'package:engipedia/features/sign_up/data/repos/sign_up_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/utils/token_manager.dart';
 import '../data/model/sign_up_request_body.dart';
 import 'sign_up_state.dart';
 
 class SignUpCubit extends Cubit<SignUpState> {
-  SignUpCubit(this._signUpRepo) : super(const SignUpInitial());
+  SignUpCubit(this._signUpRepo, {TokenManager? tokenManager})
+      : _tokenManager = tokenManager,
+        super(const SignUpInitial());
 
   final SignUpRepo _signUpRepo;
+  final TokenManager? _tokenManager;
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   TextEditingController firstNameController = TextEditingController();
@@ -21,31 +25,78 @@ class SignUpCubit extends Cubit<SignUpState> {
 
     emit(const SignUpLoading());
     try {
+      final fullName =
+          '${firstNameController.text.trim()} ${lastNameController.text.trim()}';
+      final email = emailController.text.trim();
+
       final response = await _signUpRepo.signUp(
         SignUpRequestBody(
-          // دمجنا الاسم الأول والأخير عشان الباك إند بيستقبل name واحد
-          name: '${firstNameController.text.trim()} ${lastNameController.text.trim()}',
-          email: emailController.text.trim(),
+          name: fullName,
+          email: email,
           password: passwordController.text,
         ),
       );
+
+      // Extract token from response
+      final token = response['token'] ?? response['data']?['token'];
+      final userId = response['_id'] ?? response['data']?['_id'];
+
+      if (token != null) {
+        // Save token to SharedPreferences
+        await _tokenManager?.saveUserData(
+          token: token,
+          userId: userId ?? '',
+          userName: fullName,
+          userEmail: email,
+        );
+      }
+
       emit(SignUpSuccess(response));
-    } catch (error) {
-      emit(SignUpError(error: error.toString()));
+    } on Exception catch (error) {
+      final errorMessage = _parseErrorMessage(error);
+      emit(SignUpError(error: errorMessage));
     }
   }
 
-  // أزرار السوشيال ميديا (وهمية مؤقتاً للتخطي)
+  String _parseErrorMessage(Exception error) {
+    final errorStr = error.toString();
+
+    if (errorStr.contains('email')) {
+      return 'البريد الإلكتروني موجود بالفعل';
+    } else if (errorStr.contains('password')) {
+      return 'كلمة المرور ضعيفة. استخدم أحرف وأرقام';
+    } else if (errorStr.contains('Connection refused')) {
+      return 'فشل الاتصال بالخادم';
+    } else if (errorStr.contains('timeout')) {
+      return 'انتهت مهلة الاتصال';
+    } else {
+      return errorStr.replaceAll('Exception: ', '');
+    }
+  }
+
+  // Social Login Methods
   Future<void> continueWithGoogle() async {
     emit(const SignUpLoading());
-    await Future.delayed(const Duration(seconds: 1));
-    emit(const SignUpSuccess('Dummy Google Sign Up Success'));
+    try {
+      // TODO: Implement actual Google Sign Up with google_sign_in package
+      // For now, just simulate success
+      await Future.delayed(const Duration(seconds: 1));
+      emit(const SignUpSuccess({'message': 'Google Sign Up Success'}));
+    } catch (error) {
+      emit(const SignUpError(error: 'فشل تسجيل الدخول عبر Google'));
+    }
   }
 
   Future<void> continueWithFacebook() async {
     emit(const SignUpLoading());
-    await Future.delayed(const Duration(seconds: 1));
-    emit(const SignUpSuccess('Dummy Facebook Sign Up Success'));
+    try {
+      // TODO: Implement actual Facebook Sign Up with flutter_facebook_auth package
+      // For now, just simulate success
+      await Future.delayed(const Duration(seconds: 1));
+      emit(const SignUpSuccess({'message': 'Facebook Sign Up Success'}));
+    } catch (error) {
+      emit(const SignUpError(error: 'فشل تسجيل الدخول عبر Facebook'));
+    }
   }
 
   @override

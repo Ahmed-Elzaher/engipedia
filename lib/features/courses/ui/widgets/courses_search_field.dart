@@ -9,68 +9,69 @@ class CoursesSearchField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ScaleClickable(
-      onTap: () {}, // افتح الكيبورد أو صفحة البحث
-      child: Container(
-        height: 34.h,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16.r),
-          boxShadow: [
-            BoxShadow(
-                color: Colors.black.withOpacity(0.25),
-                offset: const Offset(0, 4),
-                blurRadius: 4),
-            BoxShadow(
-                color: Colors.black.withOpacity(0.25),
-                offset: const Offset(0, 4),
-                blurRadius: 4),
-            BoxShadow(
-                color: Colors.black.withOpacity(0.25),
-                offset: const Offset(0, 4),
-                blurRadius: 4),
-            BoxShadow(
-                color: Colors.black.withOpacity(0.25),
-                offset: const Offset(0, 4),
-                blurRadius: 4),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(16.r),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0xFFFAFAFA), Color(0xFFD6DAF5)],
+        onTap: () {}, // افتح الكيبورد أو صفحة البحث
+        child: Container(
+          height: 34.h,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16.r),
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  offset: const Offset(0, 4),
+                  blurRadius: 4),
+              BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  offset: const Offset(0, 4),
+                  blurRadius: 4),
+              BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  offset: const Offset(0, 4),
+                  blurRadius: 4),
+              BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.25),
+                  offset: const Offset(0, 4),
+                  blurRadius: 4),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16.r),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 20.w),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0xFFFAFAFA), Color(0xFFD6DAF5)],
+                  ),
+                  borderRadius: BorderRadius.circular(16.r),
                 ),
-                borderRadius: BorderRadius.circular(16.r),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      textAlignVertical: TextAlignVertical.center,
-                      decoration: InputDecoration(
-                        hintText: 'Search',
-                        hintStyle: AppStyles.pMedium16.copyWith(
-                          color: const Color(0xFF0A0E29),
-                          fontSize: 14.sp,
-                          height: 1.5,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        textAlignVertical: TextAlignVertical.center,
+                        decoration: InputDecoration(
+                          hintText: 'Search',
+                          hintStyle: AppStyles.pMedium16.copyWith(
+                            color: const Color(0xFF0A0E29),
+                            fontSize: 14.sp,
+                            height: 1.5,
+                          ),
+                          isCollapsed: true,
+                          border: InputBorder.none,
                         ),
-                        isCollapsed: true,
-                        border: InputBorder.none,
                       ),
                     ),
-                  ),
-                  const Icon(Icons.search, color: Color(0xFF1349EC), size: 18),
-                ],
+                    const Icon(Icons.search,
+                        color: Color(0xFF1349EC), size: 18),
+                  ],
+                ),
               ),
             ),
           ),
         ),
-      ),
-    );
+      );
 }

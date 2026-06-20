@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../core/routing/routes.dart';
 import '../../../core/utils/app_assets.dart';
-import '../../../core/utils/app_styles.dart';
 import '../../../core/utils/app_colors.dart';
+import '../../../core/utils/app_styles.dart';
 import '../../../core/widgets/app_text_button.dart';
 import '../../../core/widgets/app_text_form_field.dart';
 import '../../../core/widgets/social_login_button.dart';
@@ -24,7 +25,6 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: AppColors.primary100,
-        floatingActionButton: _buildDeveloperShortcut(),
         body: SafeArea(
           child: BlocListener<SignInCubit, SignInState>(
             listenWhen: (previous, current) =>
@@ -73,12 +73,17 @@ class _SignInScreenState extends State<SignInScreen> {
 
   Widget _buildSignInButton() => BlocBuilder<SignInCubit, SignInState>(
         builder: (context, state) => AppTextButton(
-          buttonText: state is SignInLoading ? "Loading..." : "Sign In",
+          buttonText: state is SignInLoading ? 'Loading...' : 'Sign In',
           onPressed: state is SignInLoading
               ? () {}
               : () {
                   // التعديل: قراءة الـ Validation من الكوبيت
-                  if (context.read<SignInCubit>().formKey.currentState?.validate() == true) {
+                  if (context
+                          .read<SignInCubit>()
+                          .formKey
+                          .currentState
+                          ?.validate() ==
+                      true) {
                     context.read<SignInCubit>().emitSignInStates();
                   }
                 },
@@ -145,11 +150,14 @@ class _SignInScreenState extends State<SignInScreen> {
                 return null;
               },
               labelRightWidget: GestureDetector(
-                onTap: () => setState(() => isPasswordHidden = !isPasswordHidden),
+                onTap: () =>
+                    setState(() => isPasswordHidden = !isPasswordHidden),
                 child: Row(
                   children: [
                     Icon(
-                      isPasswordHidden ? Icons.visibility_off : Icons.visibility,
+                      isPasswordHidden
+                          ? Icons.visibility_off
+                          : Icons.visibility,
                       size: 18.w,
                       color: const Color(0xFF0A0E29),
                     ),
@@ -183,15 +191,18 @@ class _SignInScreenState extends State<SignInScreen> {
 
   Widget _buildDivider() => Row(
         children: [
-          const Expanded(child: Divider(color: Color(0xFF0A0E29), thickness: 1)),
+          const Expanded(
+              child: Divider(color: Color(0xFF0A0E29), thickness: 1)),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: Text(
               'Or Continue with',
-              style: AppStyles.pMedium16.copyWith(color: const Color(0xFF0A0E29)),
+              style:
+                  AppStyles.pMedium16.copyWith(color: const Color(0xFF0A0E29)),
             ),
           ),
-          const Expanded(child: Divider(color: Color(0xFF0A0E29), thickness: 1)),
+          const Expanded(
+              child: Divider(color: Color(0xFF0A0E29), thickness: 1)),
         ],
       );
 
@@ -220,7 +231,8 @@ class _SignInScreenState extends State<SignInScreen> {
           Center(
             child: Text(
               "Don't have an account?",
-              style: AppStyles.h4Bold20.copyWith(color: const Color(0xFF0A0E29)),
+              style:
+                  AppStyles.h4Bold20.copyWith(color: const Color(0xFF0A0E29)),
             ),
           ),
           SizedBox(height: 16.h),
@@ -229,17 +241,5 @@ class _SignInScreenState extends State<SignInScreen> {
             onPressed: () => Navigator.pushNamed(context, Routes.signUpScreen),
           ),
         ],
-      );
-
-  Widget _buildDeveloperShortcut() => FloatingActionButton.small(
-        onPressed: () {
-          Navigator.pushNamed(
-            context,
-            Routes.homeScreen,
-          );
-        },
-        backgroundColor: Colors.amber,
-        tooltip: 'Developer Only - Go to Home',
-        child: const Text('Dev', style: TextStyle(fontSize: 10)),
       );
 }

@@ -4,6 +4,10 @@ import 'package:pinput/pinput.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_styles.dart';
 import '../../../core/widgets/app_text_button.dart';
+import '../../../core/routing/routes.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../forgot_password/logic/forgot_password_cubit.dart';
+import '../../forgot_password/logic/forgot_password_state.dart';
 
 class CheckEmailScreen extends StatefulWidget {
   const CheckEmailScreen({super.key});
@@ -119,13 +123,30 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
                   ),
 
                   SizedBox(height: 60.h),
-                  AppTextButton(
-                    buttonText: 'Verify',
-                    onPressed: () {
-                      if (formKey.currentState!.validate()) {
-                        // Logic هنا
+                  BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
+                    listener: (context, state) {
+                      if (state is VerifyOtpSuccess) {
+                        Navigator.pushNamed(
+                          context,
+                          Routes.createNewPasswordScreen,
+                        );
+                      } else if (state is VerifyOtpError) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(state.error),
+                            backgroundColor: AppColors.error,
+                          ),
+                        );
                       }
                     },
+                    builder: (context, state) => AppTextButton(
+                      buttonText: 'Verify',
+                      onPressed: () {
+                        if (formKey.currentState!.validate()) {
+                          context.read<ForgotPasswordCubit>().verifyOtp(pinController.text);
+                        }
+                      },
+                    ),
                   ),
                   SizedBox(height: 16.h),
                   _buildResendText(),
@@ -142,61 +163,61 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
   }
 
   Widget _buildBackButton(BuildContext context) => Align(
-      alignment: Alignment.centerLeft,
-      child: GestureDetector(
-        onTap: () => Navigator.pop(context),
-        child: Icon(
-          Icons.arrow_circle_left_outlined,
-          color: AppColors.accentBlue,
-          size: 28.w,
+        alignment: Alignment.centerLeft,
+        child: GestureDetector(
+          onTap: () => Navigator.pop(context),
+          child: Icon(
+            Icons.arrow_circle_left_outlined,
+            color: AppColors.accentBlue,
+            size: 28.w,
+          ),
         ),
-      ),
-    );
+      );
 
   Widget _buildEmailIcon() => Container(
-      width: 48.w,
-      height: 48.w,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: LinearGradient(
-          begin: Alignment.centerLeft, // 90deg
-          end: Alignment.centerRight,
-          colors: [
-            AppColors.primary50.withOpacity(0.15),
-            AppColors.primary100.withOpacity(0.15),
+        width: 48.w,
+        height: 48.w,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: LinearGradient(
+            begin: Alignment.centerLeft, // 90deg
+            end: Alignment.centerRight,
+            colors: [
+              AppColors.primary50.withValues(alpha: 0.15),
+              AppColors.primary100.withValues(alpha: 0.15),
+            ],
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.25),
+              offset: const Offset(0, 4),
+              blurRadius: 20,
+            ),
           ],
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.25),
-            offset: const Offset(0, 4),
-            blurRadius: 20,
-          ),
-        ],
-      ),
-      child: Center(
-        child: Icon(Icons.mail_outline, size: 24.w, color: AppColors.black),
-      ),
-    );
+        child: Center(
+          child: Icon(Icons.mail_outline, size: 24.w, color: AppColors.black),
+        ),
+      );
 
   Widget _buildResendText() => RichText(
-      textAlign: TextAlign.center,
-      text: TextSpan(
-        text: 'Don’t receive the email ? ',
-        style: AppStyles.captionRegularMontserrat.copyWith(
-          color: AppColors.primary800,
-          fontWeight: FontWeight.w500,
-          letterSpacing: 0.5.w,
-        ),
-        children: [
-          TextSpan(
-            text: 'Resend (13s)',
-            style: AppStyles.captionRegularMontserrat.copyWith(
-              color: AppColors.primary900,
-              fontWeight: FontWeight.w700, // Bold
-            ),
+        textAlign: TextAlign.center,
+        text: TextSpan(
+          text: 'Don’t receive the email ? ',
+          style: AppStyles.captionRegularMontserrat.copyWith(
+            color: AppColors.primary800,
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0.5.w,
           ),
-        ],
-      ),
-    );
+          children: [
+            TextSpan(
+              text: 'Resend (13s)',
+              style: AppStyles.captionRegularMontserrat.copyWith(
+                color: AppColors.primary900,
+                fontWeight: FontWeight.w700, // Bold
+              ),
+            ),
+          ],
+        ),
+      );
 }
