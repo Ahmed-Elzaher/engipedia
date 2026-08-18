@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/routing/routes.dart';
+
+import '../../../core/router/routes.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/utils/app_assets.dart';
 import '../../../core/utils/app_colors.dart'; // import لملف الألوان
 import '../../../core/utils/app_styles.dart';
@@ -158,10 +160,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     buttonText: buttonText,
                     onPressed: () {
                       if (index == 2) {
-                        Navigator.pushReplacementNamed(
-                          context,
-                          Routes.signInScreen,
-                        );
+                        context.pushReplacement(Routes.signInScreen);
                       } else {
                         _pageController.nextPage(
                           duration: const Duration(milliseconds: 400),

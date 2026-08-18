@@ -2,8 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../core/routing/routes.dart';
+import '../../../../core/router/routes.dart';
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_styles.dart';
 import '../../../courses/data/model/subject_model.dart';
@@ -27,8 +28,7 @@ class _RecentCourseItemCardState extends State<RecentCourseItemCard> {
           onTapUp: (_) => setState(() => _isPressed = false),
           onTapCancel: () => setState(() => _isPressed = false),
           onTap: () {
-            Navigator.pushNamed(context, Routes.courseDetailsScreen,
-                arguments: widget.course);
+            context.push(Routes.courseDetailsScreen, extra: widget.course);
           },
           child: AnimatedScale(
             scale: _isPressed ? 0.96 : 1.0,
@@ -126,9 +126,8 @@ class _RecentCourseItemCardState extends State<RecentCourseItemCard> {
                             child: InkWell(
                               borderRadius: BorderRadius.circular(16.r),
                               onTap: () {
-                                Navigator.pushNamed(
-                                    context, Routes.courseDetailsScreen,
-                                    arguments: widget.course);
+                                context.push(Routes.courseDetailsScreen,
+                                    extra: widget.course);
                               },
                               child: Center(
                                 child: Text(

@@ -3,6 +3,8 @@ import 'package:engipedia/features/profile/ui/widgets/profile_posts_section.dart
 import 'package:engipedia/features/profile/ui/widgets/you_might_know_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../../core/utils/app_styles.dart';
 import '../widgets/profile_header_widget.dart';
 import '../widgets/profile_stats_widget.dart';
@@ -34,7 +36,7 @@ class ProfileScreen extends StatelessWidget {
                       color: Color(0xFF141C52),
                     ),
                     onPressed: () =>
-                        Navigator.pop(context), // يرجعك للشاشة اللي كنت فيها
+                        context.pop(), // يرجعك للشاشة اللي كنت فيها
                   ),
                   title: Text('Profile', style: AppStyles.h4Bold20),
                   centerTitle: true,

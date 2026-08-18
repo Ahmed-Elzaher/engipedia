@@ -1,6 +1,6 @@
 class ApiConstants {
   // الرابط الأساسي للسيرفر (تم التعديل للرابط المحلي عبر Wi-Fi باستخدام IP المضيف)
-  static const String apiBaseUrl = 'http://192.168.1.50:5000';
+  static const String apiBaseUrl = 'http://192.168.1.10:5000';
 
   // ==================== Auth Endpoints ====================
   static const String login = '/api/auth/login';

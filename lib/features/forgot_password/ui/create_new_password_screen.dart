@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../core/routing/routes.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/router/routes.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_styles.dart';
 import '../../../core/widgets/app_text_button.dart';
@@ -13,13 +15,15 @@ class CreateNewPasswordScreen extends StatefulWidget {
   const CreateNewPasswordScreen({super.key});
 
   @override
-  State<CreateNewPasswordScreen> createState() => _CreateNewPasswordScreenState();
+  State<CreateNewPasswordScreen> createState() =>
+      _CreateNewPasswordScreenState();
 }
 
 class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
   bool isPasswordHidden = true;
   bool isConfirmPasswordHidden = true;
 
@@ -44,11 +48,7 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                   ),
                 );
                 // Go back to login screen
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  Routes.signInScreen,
-                  (route) => false,
-                );
+                context.go(Routes.signInScreen);
               } else if (state is ResetPasswordError) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -70,7 +70,7 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                       Align(
                         alignment: Alignment.centerLeft,
                         child: GestureDetector(
-                          onTap: () => Navigator.pop(context),
+                          onTap: () => context.pop(),
                           child: Icon(
                             Icons.arrow_circle_left_outlined,
                             color: AppColors.accentBlue,
@@ -120,18 +120,22 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                           return null;
                         },
                         labelRightWidget: GestureDetector(
-                          onTap: () => setState(() => isPasswordHidden = !isPasswordHidden),
+                          onTap: () => setState(
+                              () => isPasswordHidden = !isPasswordHidden),
                           child: Row(
                             children: [
                               Icon(
-                                isPasswordHidden ? Icons.visibility_off : Icons.visibility,
+                                isPasswordHidden
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                                 size: 18.w,
                                 color: const Color(0xFF0A0E29),
                               ),
                               SizedBox(width: 4.w),
                               Text(
                                 isPasswordHidden ? 'Hide' : 'Show',
-                                style: AppStyles.captionRegularMontserrat.copyWith(
+                                style:
+                                    AppStyles.captionRegularMontserrat.copyWith(
                                   color: const Color(0xFF0A0E29),
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -166,18 +170,22 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                           return null;
                         },
                         labelRightWidget: GestureDetector(
-                          onTap: () => setState(() => isConfirmPasswordHidden = !isConfirmPasswordHidden),
+                          onTap: () => setState(() => isConfirmPasswordHidden =
+                              !isConfirmPasswordHidden),
                           child: Row(
                             children: [
                               Icon(
-                                isConfirmPasswordHidden ? Icons.visibility_off : Icons.visibility,
+                                isConfirmPasswordHidden
+                                    ? Icons.visibility_off
+                                    : Icons.visibility,
                                 size: 18.w,
                                 color: const Color(0xFF0A0E29),
                               ),
                               SizedBox(width: 4.w),
                               Text(
                                 isConfirmPasswordHidden ? 'Hide' : 'Show',
-                                style: AppStyles.captionRegularMontserrat.copyWith(
+                                style:
+                                    AppStyles.captionRegularMontserrat.copyWith(
                                   color: const Color(0xFF0A0E29),
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -189,12 +197,16 @@ class _CreateNewPasswordScreenState extends State<CreateNewPasswordScreen> {
                       SizedBox(height: 60.h),
                       BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(
                         builder: (context, state) => AppTextButton(
-                          buttonText: state is ResetPasswordLoading ? 'Resetting...' : 'Reset Password',
+                          buttonText: state is ResetPasswordLoading
+                              ? 'Resetting...'
+                              : 'Reset Password',
                           onPressed: state is ResetPasswordLoading
                               ? () {}
                               : () {
                                   if (formKey.currentState!.validate()) {
-                                    context.read<ForgotPasswordCubit>().resetPassword(passwordController.text);
+                                    context
+                                        .read<ForgotPasswordCubit>()
+                                        .resetPassword(passwordController.text);
                                   }
                                 },
                         ),

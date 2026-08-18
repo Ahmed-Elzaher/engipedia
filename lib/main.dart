@@ -1,15 +1,31 @@
+import 'dart:developer';
+
+import 'package:engipedia/l10n/app_localizations.dart';
 import 'package:firebase_core/firebase_core.dart'; // استدعاء الحزمة
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/di/dependency_injection.dart';
-import 'core/routing/app_router.dart';
-import 'core/routing/routes.dart';
+import 'core/router/app_router.dart';
+import 'core/services/notification_service.dart';
 import 'core/utils/app_colors.dart';
+
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+  log('Handling a background message: ${message.messageId}');
+}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(); // تهيئة Firebase
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  await NotificationService().initialize();
+  await NotificationService()
+      .getFCMToken(); // Generate and print token for testing
+
   await setupGetIt();
   runApp(const EngipediaApp());
 }
@@ -22,15 +38,17 @@ class EngipediaApp extends StatelessWidget {
         designSize: const Size(393, 852),
         minTextAdapt: true,
         splitScreenMode: true,
-        builder: (context, child) => MaterialApp(
+        builder: (context, child) => MaterialApp.router(
           debugShowCheckedModeBanner: false,
           title: 'Engipedia',
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
           theme: ThemeData(
             primaryColor: AppColors.primary700,
             scaffoldBackgroundColor: Colors.white,
           ),
-          initialRoute: Routes.startScreen,
-          onGenerateRoute: AppRouter().generateRoute,
+          routerConfig: AppRouter.router,
         ),
       );
 }

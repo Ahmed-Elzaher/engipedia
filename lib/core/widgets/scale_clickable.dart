@@ -26,13 +26,19 @@ class _ScaleClickableState extends State<ScaleClickable> {
         behavior: HitTestBehavior.opaque,
 
         onTapDown: (_) {
-          if (widget.onTap != null) setState(() => _isPressed = true);
+          if (widget.onTap != null) {
+            setState(() => _isPressed = true);
+          }
         },
         onTapUp: (_) {
-          if (widget.onTap != null) setState(() => _isPressed = false);
+          if (widget.onTap != null) {
+            setState(() => _isPressed = false);
+          }
         },
         onTapCancel: () {
-          if (widget.onTap != null) setState(() => _isPressed = false);
+          if (widget.onTap != null) {
+            setState(() => _isPressed = false);
+          }
         },
         onTap: widget.onTap,
 

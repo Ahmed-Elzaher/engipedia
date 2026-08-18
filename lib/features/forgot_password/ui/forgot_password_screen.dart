@@ -1,11 +1,13 @@
-import 'package:engipedia/core/routing/routes.dart';
+import 'package:engipedia/core/router/routes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_styles.dart';
 import '../../../core/widgets/app_text_button.dart';
 import '../../../core/widgets/app_text_form_field.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../logic/forgot_password_cubit.dart';
 import '../logic/forgot_password_state.dart';
 
@@ -44,7 +46,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: GestureDetector(
-                        onTap: () => Navigator.pop(context),
+                        onTap: () => context.pop(),
                         child: Icon(
                           Icons.arrow_circle_left_outlined,
                           color: AppColors.accentBlue,
@@ -149,10 +151,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             ),
                           );
                           // Navigate to CheckEmailScreen and pass the cubit instance implicitly (since it's a value provider in router)
-                          Navigator.pushNamed(
-                            context,
-                            Routes.checkEmailScreen,
-                          );
+                          context.push(Routes.checkEmailScreen);
                         } else if (state is ForgotPasswordError) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
@@ -163,12 +162,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         }
                       },
                       builder: (context, state) => AppTextButton(
-                        buttonText: state is ForgotPasswordLoading ? 'Sending...' : 'Send',
+                        buttonText: state is ForgotPasswordLoading
+                            ? 'Sending...'
+                            : 'Send',
                         onPressed: state is ForgotPasswordLoading
                             ? () {}
                             : () {
                                 if (formKey.currentState!.validate()) {
-                                  context.read<ForgotPasswordCubit>().requestOtp(emailController.text);
+                                  context
+                                      .read<ForgotPasswordCubit>()
+                                      .requestOtp(emailController.text);
                                 }
                               },
                       ),

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../core/routing/routes.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/utils/app_assets.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_styles.dart';
@@ -31,11 +32,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 current is SignInSuccess || current is SignInError,
             listener: (context, state) {
               if (state is SignInSuccess) {
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  Routes.homeScreen,
-                  (route) => false,
-                );
+                context.go(Routes.homeScreen);
               }
               if (state is SignInError) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -96,7 +93,7 @@ class _SignInScreenState extends State<SignInScreen> {
           Align(
             alignment: Alignment.centerLeft,
             child: GestureDetector(
-              onTap: () => Navigator.pop(context),
+              onTap: () => context.pop(),
               child: Icon(
                 Icons.arrow_circle_left_outlined,
                 color: AppColors.accentBlue,
@@ -175,8 +172,7 @@ class _SignInScreenState extends State<SignInScreen> {
             ),
             SizedBox(height: 12.h),
             GestureDetector(
-              onTap: () =>
-                  Navigator.pushNamed(context, Routes.forgotPasswordScreen),
+              onTap: () => context.push(Routes.forgotPasswordScreen),
               child: Text(
                 'Forget Password',
                 style: AppStyles.captionRegularMontserrat.copyWith(
@@ -238,7 +234,7 @@ class _SignInScreenState extends State<SignInScreen> {
           SizedBox(height: 16.h),
           AppTextButton(
             buttonText: 'Sign up',
-            onPressed: () => Navigator.pushNamed(context, Routes.signUpScreen),
+            onPressed: () => context.push(Routes.signUpScreen),
           ),
         ],
       );

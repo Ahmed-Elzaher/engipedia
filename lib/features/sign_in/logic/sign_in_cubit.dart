@@ -1,10 +1,10 @@
 import 'package:engipedia/features/sign_in/data/model/sign_in_request_body.dart';
 import 'package:engipedia/features/sign_in/data/sign_in_repo.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../core/utils/token_manager.dart';
 import 'sign_in_state.dart';
@@ -60,15 +60,17 @@ class SignInCubit extends Cubit<SignInState> {
     emit(const SignInLoading());
     try {
       await GoogleSignIn.instance.initialize();
-      final GoogleSignInAccount googleUser = await GoogleSignIn.instance.authenticate();
+      final GoogleSignInAccount googleUser =
+          await GoogleSignIn.instance.authenticate();
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
-      
+
       final AuthCredential credential = GoogleAuthProvider.credential(
         idToken: googleAuth.idToken,
       );
 
-      final UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+      final UserCredential userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
       final String? firebaseToken = await userCredential.user?.getIdToken();
 
       if (firebaseToken != null) {
@@ -106,8 +108,10 @@ class SignInCubit extends Cubit<SignInState> {
         final accessToken = result.accessToken?.tokenString;
 
         if (accessToken != null) {
-          final AuthCredential credential = FacebookAuthProvider.credential(accessToken);
-          final UserCredential userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
+          final AuthCredential credential =
+              FacebookAuthProvider.credential(accessToken);
+          final UserCredential userCredential =
+              await FirebaseAuth.instance.signInWithCredential(credential);
           final String? firebaseToken = await userCredential.user?.getIdToken();
 
           if (firebaseToken != null) {
@@ -118,7 +122,8 @@ class SignInCubit extends Cubit<SignInState> {
               final userData = await FacebookAuth.instance.getUserData();
               await _tokenManager?.saveUserData(
                 token: token,
-                userId: response['user']?['id'] ?? response['data']?['_id'] ?? '',
+                userId:
+                    response['user']?['id'] ?? response['data']?['_id'] ?? '',
                 userName: userData['name'] ?? 'User',
                 userEmail: userData['email'] ?? '',
               );
@@ -126,10 +131,12 @@ class SignInCubit extends Cubit<SignInState> {
 
             emit(SignInSuccess(response));
           } else {
-            emit(const SignInError(error: 'Could not retrieve Firebase ID Token'));
+            emit(const SignInError(
+                error: 'Could not retrieve Firebase ID Token'));
           }
         } else {
-          emit(const SignInError(error: 'Could not retrieve Facebook Access Token'));
+          emit(const SignInError(
+              error: 'Could not retrieve Facebook Access Token'));
         }
       } else if (result.status == LoginStatus.cancelled) {
         emit(const SignInInitial());

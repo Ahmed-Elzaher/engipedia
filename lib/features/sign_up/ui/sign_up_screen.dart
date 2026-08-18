@@ -2,8 +2,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../core/routing/routes.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/utils/app_assets.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_styles.dart';
@@ -35,11 +36,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             listener: (context, state) {
               if (state is SignUpSuccess) {
                 // الانتقال للشاشة الرئيسية بعد نجاح التسجيل
-                Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  Routes.homeScreen,
-                  (route) => false,
-                );
+                context.go(Routes.homeScreen);
               }
               if (state is SignUpError) {
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -61,7 +58,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     children: [
                       SizedBox(height: 16.h),
                       GestureDetector(
-                        onTap: () => Navigator.pop(context),
+                        onTap: () => context.pop(),
                         child: Icon(
                           Icons.arrow_circle_left_outlined,
                           color: AppColors.accentBlue,
@@ -115,7 +112,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                       ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {
-                                          Navigator.pop(context);
+                                          context.pop();
                                         },
                                     ),
                                   ],
@@ -180,7 +177,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           });
                         },
                         validator: (value) {
-                          if (value!.isEmpty) return 'Confirm your password';
+                          if (value!.isEmpty) {
+                            return 'Confirm your password';
+                          }
                           if (value !=
                               context
                                   .read<SignUpCubit>()
@@ -253,7 +252,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         iconWidth: 32,
                         iconHeight: 32,
                         onPressed: () {
-                          // TODO: Implement Facebook Sign Up
+                          context.read<SignUpCubit>().continueWithFacebook();
                         },
                       ),
                       SizedBox(height: 40.h),

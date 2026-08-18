@@ -3,8 +3,9 @@ import 'package:engipedia/core/widgets/common_app_header.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../core/routing/routes.dart'; // ضفنا مسار الـ Routes هنا
+import '../../../../core/router/routes.dart'; // ضفنا مسار الـ Routes هنا
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_styles.dart';
 import '../../../../core/widgets/scale_clickable.dart';
@@ -96,9 +97,8 @@ class CoursesScreen extends StatelessWidget {
                                       '10 Lecs', // You could use actual count here if available
                                   onTap: () {
                                     // نمرر الـ subject كله بدل الاسم بس
-                                    Navigator.pushNamed(
-                                        context, Routes.courseDetailsScreen,
-                                        arguments: subject);
+                                    context.push(Routes.courseDetailsScreen,
+                                        extra: subject);
                                   },
                                 );
                               },
@@ -246,10 +246,9 @@ class CoursesScreen extends StatelessWidget {
         onTap: () {
           // Just keeping it static string or null since we don't have the full model for "Featured" yet
           // In reality, this should find the specific SubjectModel
-          Navigator.pushNamed(
-            context,
+          context.push(
             Routes.courseDetailsScreen,
-            arguments: null,
+            extra: null,
           );
         },
         child: Container(

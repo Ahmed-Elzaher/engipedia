@@ -60,7 +60,8 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
                       // Scroll to bottom ONLY when the user sends a message (Loading state)
                       // NOT when the bot replies, so the user doesn't get thrown to the bottom.
                       if (state is AiAssistantLoading) {
-                        Future.delayed(const Duration(milliseconds: 100), _scrollToBottom);
+                        Future.delayed(
+                            const Duration(milliseconds: 100), _scrollToBottom);
                       }
                     },
                     builder: (context, state) {
@@ -72,11 +73,13 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
                         physics: const BouncingScrollPhysics(),
                         slivers: [
                           SliverPadding(
-                            padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 20.h),
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 24.w, vertical: 20.h),
                             sliver: SliverList(
                               delegate: SliverChildBuilderDelegate(
                                 (context, index) {
-                                  if (cubit.messages.isEmpty && !cubit.isTyping) {
+                                  if (cubit.messages.isEmpty &&
+                                      !cubit.isTyping) {
                                     return _buildWelcomeSection();
                                   }
 
@@ -89,7 +92,10 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
                                   }
                                   return const SizedBox.shrink();
                                 },
-                                childCount: cubit.messages.isEmpty && !cubit.isTyping ? 1 : cubit.messages.length,
+                                childCount:
+                                    cubit.messages.isEmpty && !cubit.isTyping
+                                        ? 1
+                                        : cubit.messages.length,
                               ),
                             ),
                           ),
@@ -103,7 +109,8 @@ class _AiAssistantScreenState extends State<AiAssistantScreen> {
                     if (state is AiAssistantLoading) {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 8.h),
-                        child: const CircularProgressIndicator(color: Color(0xFF1349EC)),
+                        child: const CircularProgressIndicator(
+                            color: Color(0xFF1349EC)),
                       );
                     }
                     return const SizedBox.shrink();

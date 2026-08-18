@@ -3,8 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../core/routing/routes.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/utils/app_assets.dart';
 
 class StartScreen extends StatefulWidget {
@@ -21,14 +22,16 @@ class _StartScreenState extends State<StartScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) setState(() => _opacity = 1.0);
+      if (mounted) {
+        setState(() => _opacity = 1.0);
+      }
       precacheImage(const AssetImage(AppAssets.onb1), context);
       precacheImage(const AssetImage(AppAssets.onb2), context);
       precacheImage(const AssetImage(AppAssets.onb3), context);
     });
 
     Timer(const Duration(seconds: 3), () {
-      Navigator.pushReplacementNamed(context, Routes.onboardingScreen);
+      context.go(Routes.onboardingScreen);
     });
   }
 

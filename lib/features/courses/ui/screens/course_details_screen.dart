@@ -58,7 +58,9 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
       debugPrint('Video Init Error: $e');
     }
 
-    if (mounted) setState(() {});
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
@@ -83,7 +85,9 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
       bottomNavigationBar: CustomBottomNav(
         currentIndex: 1,
         onTabSelected: (index) {
-          if (index != 1) Navigator.pop(context, index);
+          if (index != 1) {
+            Navigator.pop(context, index);
+          }
         },
       ),
       body: SafeArea(

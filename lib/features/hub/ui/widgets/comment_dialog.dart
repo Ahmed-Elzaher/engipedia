@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/utils/app_colors.dart';
 import '../../../../core/utils/app_styles.dart';
@@ -59,7 +60,7 @@ class _CommentDialogState extends State<CommentDialog> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => context.pop(),
             child: Text('Cancel',
                 style: AppStyles.pMedium16.copyWith(color: Colors.grey)),
           ),
@@ -74,7 +75,7 @@ class _CommentDialogState extends State<CommentDialog> {
                 context
                     .read<HubCubit>()
                     .commentPost(widget.postId, _commentController.text);
-                Navigator.pop(context);
+                context.pop();
               }
             },
             child: Text('Post',

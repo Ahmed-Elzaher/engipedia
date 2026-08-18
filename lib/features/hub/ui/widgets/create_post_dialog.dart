@@ -1,7 +1,9 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/utils/app_colors.dart';
@@ -158,7 +160,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => context.pop(),
             child: Text('Cancel',
                 style: AppStyles.pMedium16.copyWith(color: Colors.grey)),
           ),
@@ -176,7 +178,7 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
                       _contentController.text,
                       imagePath: _selectedImage?.path,
                     );
-                Navigator.pop(context);
+                context.pop();
               }
             },
             child: Text('Post',

@@ -13,13 +13,17 @@ class AiAssistantCubit extends Cubit<AiAssistantState> {
   bool isTyping = false;
 
   void setTyping({required bool typing}) {
-    if (isTyping == typing) return;
+    if (isTyping == typing) {
+      return;
+    }
     isTyping = typing;
     emit(AiAssistantTyping());
   }
 
   Future<void> sendMessage(String text) async {
-    if (text.trim().isEmpty) return;
+    if (text.trim().isEmpty) {
+      return;
+    }
 
     // 1. إضافة رسالة المستخدم للستة (في الآخر)
     messages.add(ChatMessageModel(text: text.trim(), isUser: true));

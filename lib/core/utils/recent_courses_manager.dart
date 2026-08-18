@@ -31,7 +31,9 @@ class RecentCoursesManager {
 
   List<SubjectModel> getRecentCourses() {
     final List<String>? encodedList = _prefs.getStringList(_recentCoursesKey);
-    if (encodedList == null) return [];
+    if (encodedList == null) {
+      return [];
+    }
 
     return encodedList
         .map((str) {

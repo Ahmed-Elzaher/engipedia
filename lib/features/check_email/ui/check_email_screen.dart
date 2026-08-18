@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
+
+import '../../../core/router/routes.dart';
 import '../../../core/utils/app_colors.dart';
 import '../../../core/utils/app_styles.dart';
 import '../../../core/widgets/app_text_button.dart';
-import '../../../core/routing/routes.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../forgot_password/logic/forgot_password_cubit.dart';
 import '../../forgot_password/logic/forgot_password_state.dart';
 
@@ -126,10 +128,7 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
                   BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
                     listener: (context, state) {
                       if (state is VerifyOtpSuccess) {
-                        Navigator.pushNamed(
-                          context,
-                          Routes.createNewPasswordScreen,
-                        );
+                        context.push(Routes.createNewPasswordScreen);
                       } else if (state is VerifyOtpError) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
@@ -143,7 +142,9 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
                       buttonText: 'Verify',
                       onPressed: () {
                         if (formKey.currentState!.validate()) {
-                          context.read<ForgotPasswordCubit>().verifyOtp(pinController.text);
+                          context
+                              .read<ForgotPasswordCubit>()
+                              .verifyOtp(pinController.text);
                         }
                       },
                     ),
@@ -165,7 +166,7 @@ class _CheckEmailScreenState extends State<CheckEmailScreen> {
   Widget _buildBackButton(BuildContext context) => Align(
         alignment: Alignment.centerLeft,
         child: GestureDetector(
-          onTap: () => Navigator.pop(context),
+          onTap: () => context.pop(),
           child: Icon(
             Icons.arrow_circle_left_outlined,
             color: AppColors.accentBlue,
