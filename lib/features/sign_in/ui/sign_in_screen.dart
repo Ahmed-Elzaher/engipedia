@@ -44,25 +44,31 @@ class _SignInScreenState extends State<SignInScreen> {
               }
             },
             child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeader(),
-                    SizedBox(height: 32.h),
-                    _buildForm(),
-                    SizedBox(height: 32.h),
-                    _buildSignInButton(),
-                    SizedBox(height: 12.h),
-                    _buildGuestButton(),
-                    SizedBox(height: 24.h),
-                    _buildDivider(),
-                    SizedBox(height: 24.h),
-                    _buildSocialLogins(),
-                    SizedBox(height: 32.h),
-                    _buildFooter(),
-                  ],
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 24.w, vertical: 24.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildHeader(),
+                        SizedBox(height: 32.h),
+                        _buildForm(),
+                        SizedBox(height: 32.h),
+                        _buildSignInButton(),
+                        SizedBox(height: 12.h),
+                        _buildGuestButton(),
+                        SizedBox(height: 24.h),
+                        _buildDivider(),
+                        SizedBox(height: 24.h),
+                        _buildSocialLogins(),
+                        SizedBox(height: 32.h),
+                        _buildFooter(),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

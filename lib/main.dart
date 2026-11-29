@@ -39,21 +39,38 @@ class EngipediaApp extends StatelessWidget {
   const EngipediaApp({super.key});
 
   @override
-  Widget build(BuildContext context) => ScreenUtilInit(
-        designSize: const Size(393, 852),
-        minTextAdapt: true,
-        splitScreenMode: true,
-        builder: (context, child) => MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          title: 'Engipedia',
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('en'),
-          theme: ThemeData(
-            primaryColor: AppColors.primary700,
-            scaffoldBackgroundColor: Colors.white,
-          ),
-          routerConfig: AppRouter.router,
+  Widget build(BuildContext context) {
+    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    final viewportSize = view.physicalSize / view.devicePixelRatio;
+    final isWideWeb = kIsWeb && viewportSize.width > 700;
+
+    return ScreenUtilInit(
+      designSize: isWideWeb ? viewportSize : const Size(393, 852),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) => MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        title: 'Engipedia',
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        theme: ThemeData(
+          primaryColor: AppColors.primary700,
+          scaffoldBackgroundColor: Colors.white,
         ),
-      );
+        builder: (context, app) {
+          if (!isWideWeb || app == null) return app ?? const SizedBox.shrink();
+
+          return Center(
+            child: SizedBox(
+              width: viewportSize.width.clamp(0, 1200),
+              height: viewportSize.height,
+              child: app,
+            ),
+          );
+        },
+        routerConfig: AppRouter.router,
+      ),
+    );
+  }
 }
