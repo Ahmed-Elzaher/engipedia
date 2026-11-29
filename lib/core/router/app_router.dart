@@ -17,7 +17,7 @@ import '../../features/sign_in/logic/sign_in_cubit.dart';
 import '../../features/sign_in/ui/sign_in_screen.dart';
 import '../../features/sign_up/logic/sign_up_cubit.dart';
 import '../../features/sign_up/ui/sign_up_screen.dart';
-import '../../features/start/ui/start_screen.dart';
+import '../../features/Start/ui/start_screen.dart';
 import 'routes.dart';
 
 class AppRouter {
