@@ -2,6 +2,11 @@
 
 An interactive platform that brings all CCE study materials together and turns learning into a seamless experience. 
 
+## 🌐 Live Demo
+**[Try it in your browser](https://ahmed-elzaher.github.io/engipedia/)** — no installation or setup needed.
+
+> The web demo runs the Flutter app in the browser. Push notifications and social sign-in are mobile-only and are disabled on web.
+
 ## 🎯 Project Overview
 Engipedia is a digital platform designed specifically for CCE students. It centralizes all study materials, lectures, notes, and quizzes in one place, simplifying the learning process, saving time, and helping students study more efficiently.
 
