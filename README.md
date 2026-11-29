@@ -7,6 +7,8 @@ An interactive platform that brings all CCE study materials together and turns l
 
 > The web demo runs the Flutter app in the browser with **simulated data** (no backend needed). Sign in with any email and password, enroll in courses, post, like, comment and chat with the study assistant. Data resets when the page reloads. Push notifications are mobile-only, and Google/Facebook buttons sign you in as a demo user.
 
+📱 **Recommended:** Open the live demo on a mobile phone for the best experience. The app is designed primarily for mobile screens, so some layouts may not display as intended on desktop.
+
 ## 🎯 Project Overview
 Engipedia is a digital platform designed specifically for CCE students. It centralizes all study materials, lectures, notes, and quizzes in one place, simplifying the learning process, saving time, and helping students study more efficiently.
 
