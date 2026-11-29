@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -20,15 +20,13 @@ class CreatePostDialog extends StatefulWidget {
 class _CreatePostDialogState extends State<CreatePostDialog> {
   final _titleController = TextEditingController();
   final _contentController = TextEditingController();
-  File? _selectedImage;
+  XFile? _selectedImage;
   final _picker = ImagePicker();
 
   Future<void> _pickImage() async {
     final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
-      setState(() {
-        _selectedImage = File(pickedFile.path);
-      });
+      setState(() => _selectedImage = pickedFile);
     }
   }
 
@@ -102,11 +100,21 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12.r),
-                      child: Image.file(
-                        _selectedImage!,
-                        height: 120.h,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
+                      child: FutureBuilder(
+                        future: _selectedImage!.readAsBytes(),
+                        builder: (context, snapshot) => snapshot.hasData
+                            ? Image.memory(
+                                snapshot.data!,
+                                height: 120.h,
+                                width: double.infinity,
+                                fit: BoxFit.cover,
+                              )
+                            : SizedBox(
+                                height: 120.h,
+                                child: const Center(
+                                  child: CircularProgressIndicator(),
+                                ),
+                              ),
                       ),
                     ),
                     Positioned(
@@ -170,14 +178,19 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12.r)),
             ),
-            onPressed: () {
+            onPressed: () async {
               if (_titleController.text.isNotEmpty &&
                   _contentController.text.isNotEmpty) {
-                context.read<HubCubit>().createPost(
-                      _titleController.text,
-                      _contentController.text,
-                      imagePath: _selectedImage?.path,
-                    );
+                final hubCubit = context.read<HubCubit>();
+                final image = _selectedImage;
+                final imageBytes = await image?.readAsBytes();
+                if (!context.mounted) return;
+                unawaited(hubCubit.createPost(
+                  _titleController.text,
+                  _contentController.text,
+                  imageBytes: imageBytes,
+                  imageName: image?.name,
+                ));
                 context.pop();
               }
             },

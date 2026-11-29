@@ -54,6 +54,8 @@ class _SignInScreenState extends State<SignInScreen> {
                     _buildForm(),
                     SizedBox(height: 32.h),
                     _buildSignInButton(),
+                    SizedBox(height: 12.h),
+                    _buildGuestButton(),
                     SizedBox(height: 24.h),
                     _buildDivider(),
                     SizedBox(height: 24.h),
@@ -84,6 +86,25 @@ class _SignInScreenState extends State<SignInScreen> {
                     context.read<SignInCubit>().emitSignInStates();
                   }
                 },
+        ),
+      );
+
+  Widget _buildGuestButton() => SizedBox(
+        width: double.infinity,
+        child: OutlinedButton(
+          onPressed: () => context.go(Routes.homeScreen),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.primary700,
+            side: BorderSide(color: AppColors.primary700, width: 1.2.w),
+            padding: EdgeInsets.symmetric(vertical: 14.h),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+          ),
+          child: Text(
+            'Continue as guest',
+            style: AppStyles.pMedium16.copyWith(color: AppColors.primary700),
+          ),
         ),
       );
 

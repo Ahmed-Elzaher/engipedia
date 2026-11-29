@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart' as dio;
 
 import '../../../../core/networking/api_service.dart';
@@ -26,15 +28,18 @@ class HubRepo {
   }
 
   Future<PostModel> createPost(String title, String content,
-      {String? imagePath}) async {
+      {Uint8List? imageBytes, String? imageName}) async {
     try {
       dynamic postData;
 
-      if (imagePath != null && imagePath.isNotEmpty) {
+      if (imageBytes != null) {
         postData = dio.FormData.fromMap({
           'title': title,
           'content': content,
-          'image': await dio.MultipartFile.fromFile(imagePath),
+          'image': dio.MultipartFile.fromBytes(
+            imageBytes,
+            filename: imageName ?? 'post-image',
+          ),
         });
       } else {
         postData = {

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/hub_repo.dart';
@@ -19,11 +21,11 @@ class HubCubit extends Cubit<HubState> {
   }
 
   Future<void> createPost(String title, String content,
-      {String? imagePath}) async {
+      {Uint8List? imageBytes, String? imageName}) async {
     emit(HubLoading());
     try {
-      final post =
-          await _hubRepo.createPost(title, content, imagePath: imagePath);
+      final post = await _hubRepo.createPost(title, content,
+          imageBytes: imageBytes, imageName: imageName);
       emit(PostCreatedSuccessfully(post));
     } catch (e) {
       emit(HubError(e.toString()));
