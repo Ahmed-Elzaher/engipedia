@@ -3,6 +3,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../utils/token_manager.dart';
 import 'auth_interceptor.dart';
+import 'demo_adapter.dart';
 
 class DioFactory {
   DioFactory._();
@@ -21,6 +22,11 @@ class DioFactory {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
         };
+
+      // Demo build: answer every request locally with simulated data.
+      if (kDemoMode) {
+        _dio!.httpClientAdapter = DemoHttpClientAdapter();
+      }
 
       _addDioInterceptor(tokenManager);
     }

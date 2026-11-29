@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
+import '../../../core/networking/demo_adapter.dart';
 import '../../../core/utils/token_manager.dart';
 import 'sign_in_state.dart';
 
@@ -57,6 +58,7 @@ class SignInCubit extends Cubit<SignInState> {
 
   // 2. تسجيل الدخول بجوجل
   Future<void> continueWithGoogle() async {
+    if (kDemoMode) return _demoSocialLogin();
     emit(const SignInLoading());
     try {
       await GoogleSignIn.instance.initialize();
@@ -98,6 +100,7 @@ class SignInCubit extends Cubit<SignInState> {
 
   // 3. تسجيل الدخول بفيسبوك
   Future<void> continueWithFacebook() async {
+    if (kDemoMode) return _demoSocialLogin();
     emit(const SignInLoading());
     try {
       final LoginResult result = await FacebookAuth.instance.login(
@@ -146,6 +149,23 @@ class SignInCubit extends Cubit<SignInState> {
     } on Exception catch (error) {
       final errorMessage = _parseErrorMessage(error);
       emit(SignInError(error: errorMessage));
+    }
+  }
+
+  // Demo build: Google/Facebook SDKs are unavailable, so sign in as a demo user.
+  Future<void> _demoSocialLogin() async {
+    emit(const SignInLoading());
+    try {
+      final response = await _signInRepo.loginWithGoogle('demo-social-token');
+      await _tokenManager?.saveUserData(
+        token: response['token'] as String,
+        userId: response['user']?['id'] ?? '',
+        userName: 'Demo Student',
+        userEmail: 'demo@engipedia.app',
+      );
+      emit(SignInSuccess(response));
+    } on Exception catch (error) {
+      emit(SignInError(error: _parseErrorMessage(error)));
     }
   }
 
